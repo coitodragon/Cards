@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Золотое Таро</title>
+<meta name="description" content="Таро по рисункам Памелы Колман Смит 1909 года в золоте. Бесплатно, без рекламы, работает без интернета.">
+<meta name="theme-color" content="#0e0b07">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Золотое Таро">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0e0b07;--bg2:#17110a;--panel:#1d160d;--line:#4a3a20;
+  --gold:#d4af37;--gold2:#f3dfa2;--gold3:#8a6420;
+  --text:#efe6d2;--muted:#a99b80;--red:#c46a4a;
+  --goldgrad:linear-gradient(135deg,#7a561c 0%,#e9cf82 22%,#b8862f 45%,#f7e6a8 62%,#9b7228 82%,#d9b45a 100%);
+  --serif:Georgia,"Times New Roman","DejaVu Serif",serif;
+  --back:none;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+html.big{font-size:19px}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#241a0d 0%,var(--bg) 60%) fixed,var(--bg);color:var(--text);
+  font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 24px}
+.goldtext{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top{text-align:center;margin:6px 0 18px}
+header.top h1{font-size:1.9rem;letter-spacing:.04em}
+header.top .sub{color:var(--muted);font-size:.85rem;margin-top:2px}
+.orn{display:block;margin:8px auto 0;width:160px;height:10px;opacity:.8}
+.panel{background:linear-gradient(180deg,rgba(255,230,160,.05),rgba(255,230,160,.02));border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+.panel h2{font-size:1.15rem;margin-bottom:8px;color:var(--gold2)}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.row{display:flex;gap:10px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;color:var(--muted);font-size:.92rem}
+.chip.on{border-color:var(--gold);color:var(--bg);background:var(--goldgrad)}
+textarea,input[type=search]{width:100%;background:#0b0905;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font:inherit;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--gold)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--gold3);background:transparent;color:var(--gold2);border-radius:10px;padding:10px 16px;font-size:.95rem}
+.btn.main{background:var(--goldgrad);color:#1a1206;border-color:#e9cf82;font-weight:600}
+.btn:active{transform:scale(.98)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+label.q{display:block;margin:4px 0 6px;color:var(--muted);font-size:.9rem}
+/* список раскладов */
+.spreads{display:grid;gap:10px}
+.sp{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sp:active{border-color:var(--gold)}
+.sp .n{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.2rem;color:#1a1206;background:var(--goldgrad)}
+.sp b{display:block;font-family:var(--serif);font-weight:normal;font-size:1.08rem;color:var(--gold2)}
+.sp span{font-size:.85rem;color:var(--muted)}
+/* карта */
+.card{position:relative;width:100%;height:100%;perspective:900px}
+.card .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.card.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:7%/4.2%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{background:var(--back) center/100% 100% no-repeat,#120d07;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.face.front{transform:rotateY(180deg);background:var(--goldgrad);padding:4%;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.face.front img{width:100%;height:100%;display:block;border-radius:4%/2.4%;object-fit:fill}
+.face.front.rev img{transform:rotate(180deg)}
+.sheen::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,240,190,.35) 48%,rgba(255,250,220,.5) 50%,rgba(255,240,190,.35) 52%,transparent 65%);
+  background-size:300% 100%;background-position:120% 0;mix-blend-mode:overlay;animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%,55%{background-position:120% 0}85%,100%{background-position:-20% 0}}
+.noshine .sheen::after{display:none}
+/* поле расклада */
+.board{position:relative;margin:6px auto 10px}
+.slot{position:absolute;transition:opacity .4s, transform .5s}
+.slot.hide{opacity:0;transform:translateY(-30px) scale(.9)}
+.slot.cross .card{transform:rotate(90deg)}
+.slot .pn{position:absolute;top:-9px;left:-7px;z-index:3;width:20px;height:20px;border-radius:50%;background:var(--goldgrad);color:#1a1206;font-size:.72rem;display:grid;place-items:center;font-weight:700}
+.slot.cross .pn{left:auto;right:-7px;top:auto;bottom:-9px}
+.slot.empty{border:1px dashed var(--line);border-radius:7%/4.2%}
+.slot .lbl{position:absolute;left:-10%;right:-10%;top:100%;text-align:center;font-size:.68rem;color:var(--muted);margin-top:3px;line-height:1.15}
+.slot.cross .lbl,.b-celtic .lbl{display:none}
+/* тасовка */
+.shuffle{position:relative;height:190px;margin:10px auto}
+.shuffle .s{position:absolute;left:50%;top:10px;width:100px;height:172px;margin-left:-50px}
+.shuffle .s:nth-child(odd){animation:riffL .9s ease-in-out infinite}
+.shuffle .s:nth-child(even){animation:riffR .9s ease-in-out infinite}
+.shuffle .s:nth-child(3){animation-delay:.15s}.shuffle .s:nth-child(4){animation-delay:.3s}.shuffle .s:nth-child(5){animation-delay:.45s}
+@keyframes riffL{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-60px) rotate(-8deg)}}
+@keyframes riffR{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(60px) rotate(8deg)}}
+/* веер */
+.fanwrap{overflow-x:auto;overflow-y:hidden;padding:18px 8px 10px;margin:0 -16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fanwrap::-webkit-scrollbar{display:none}
+.fan{display:flex;padding:0 24px;width:max-content}
+.fan .fc{width:62px;height:107px;margin-left:-38px;border:0;padding:0;background:none;transition:transform .2s}
+.fan .fc:first-child{margin-left:0}
+.fan .fc:active,.fan .fc:hover{transform:translateY(-14px)}
+.fan .fc.used{visibility:hidden}
+.fan .fc .face{position:relative;display:block;width:100%;height:100%}
+.hint{text-align:center;color:var(--muted);font-size:.9rem;margin:6px 0}
+/* толкование */
+.verdict{text-align:center;font-family:var(--serif);font-size:1.6rem;margin:6px 0}
+.pos{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.pos.f{border-top:0}
+.pos .th{flex:0 0 74px;height:127px;cursor:zoom-in}
+.pos .th .face{position:relative;display:block;width:100%;height:100%;transform:none}
+.pos .pt{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pos h3{font-size:1.2rem;color:var(--gold2);margin:2px 0}
+.pos h3 small{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:.75rem;color:var(--red);margin-left:6px;vertical-align:middle}
+.kw{font-size:.82rem;color:var(--gold);margin-bottom:4px}
+.pos p{margin:4px 0}
+.adv{color:var(--gold2);font-style:italic}
+.key{border:1px solid var(--gold3);background:rgba(212,175,55,.07);border-radius:12px;padding:12px;margin-bottom:10px}
+.key b{color:var(--gold2);font-family:var(--serif);font-weight:normal;font-size:1.05rem}
+ul.syn{margin:6px 0 0;padding-left:20px}
+ul.syn li{margin:4px 0}
+.qshow{font-family:var(--serif);font-style:italic;color:var(--gold2);text-align:center;margin:0 0 8px}
+/* карта дня */
+.day{display:flex;gap:14px;align-items:center}
+.day .dc{flex:0 0 86px;height:148px;cursor:pointer}
+.day .dt b{display:block;font-family:var(--serif);font-weight:normal;font-size:1.2rem;color:var(--gold2)}
+/* библиотека */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 10px}
+.gi{border:0;background:none;padding:0;text-align:center;color:var(--muted);font-size:.72rem;line-height:1.2}
+.gi .face{position:relative;display:block;width:100%;aspect-ratio:.58;height:auto;transform:none;margin-bottom:4px}
+/* журнал */
+.jr{display:block;width:100%;text-align:left;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.jr .d{font-size:.78rem;color:var(--muted)}
+.jr b{font-family:var(--serif);font-weight:normal;color:var(--gold2)}
+.jr .c{font-size:.85rem;color:var(--text);opacity:.85}
+/* модальное окно карты */
+.modal{position:fixed;inset:0;z-index:50;background:#0b0805;overflow-y:auto;display:none;padding:calc(14px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
+.modal.show{display:block}
+.modal .x{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold3);background:#0e0b07;color:var(--gold2);font-size:1.3rem}
+.bigcard{width:min(78vw,340px);aspect-ratio:.58;margin:18px auto 14px;position:relative;border-radius:7%/4.2%;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;touch-action:pan-y}
+.bigcard .face{transform:none}
+.bigcard.rev img{transform:rotate(180deg)}
+.foil{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,246,210,.75),rgba(255,215,120,.25) 25%,transparent 55%),
+  linear-gradient(115deg,transparent 30%,rgba(255,236,170,.35) calc(var(--px,50%) - 4%),rgba(255,250,225,.55) var(--px,50%),rgba(255,236,170,.35) calc(var(--px,50%) + 4%),transparent 70%)}
+.noshine .foil{display:none}
+.mtext{max-width:640px;margin:0 auto}
+.mtext h2{text-align:center;font-size:1.7rem;color:var(--gold2)}
+.mtext .en{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.mtext h3{font-size:1.05rem;color:var(--gold);margin:14px 0 4px}
+/* настройки */
+.backs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bk{border:2px solid transparent;border-radius:12px;padding:6px;background:none;color:var(--muted);font-size:.8rem;text-align:center}
+.bk.on{border-color:var(--gold);color:var(--gold2)}
+.bk i{display:block;aspect-ratio:.58;border-radius:7%/4.2%;background-size:100% 100%;margin-bottom:6px;box-shadow:0 3px 10px rgba(0,0,0,.6)}
+.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}
+.sw{position:relative;width:50px;height:30px;flex:0 0 50px;border-radius:15px;border:1px solid var(--line);background:#0b0905}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:.2s}
+.sw.on{background:var(--goldgrad);border-color:var(--gold)}
+.sw.on::after{left:23px;background:#1a1206}
+/* нижняя навигация */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:rgba(14,11,7,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 0 7px;color:var(--muted);font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}
+nav.tabs button.on{color:var(--gold2)}
+.view{display:none}.view.on{display:block}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--goldgrad);color:#1a1206;padding:9px 16px;border-radius:999px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.sheen::after{animation:none}.card .inner{transition:none}.shuffle .s{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#7a561c" stop-opacity="0"/><stop offset=".5" stop-color="#f3dfa2"/><stop offset="1" stop-color="#7a561c" stop-opacity="0"/></linearGradient></defs>
+</svg>
+
+<main class="wrap">
+  <!-- ГЛАВНАЯ -->
+  <section id="v-home" class="view on">
+    <header class="top">
+      <h1 class="goldtext">Золотое Таро</h1>
+      <div class="sub">рисунки Памелы Колман Смит · 1909</div>
+      <svg class="orn" viewBox="0 0 160 10"><path d="M0 5H66M94 5H160" stroke="url(#og)"/><path d="M80 0l5 5-5 5-5-5z" fill="#d4af37"/></svg>
+    </header>
+
+    <div class="panel" id="dayPanel"></div>
+
+    <div class="panel">
+      <label class="q" for="q">Ваш вопрос (можно оставить пустым)</label>
+      <textarea id="q" rows="2" maxlength="300" placeholder="Например: что мне важно понять о работе?"></textarea>
+      <div class="row" style="justify-content:space-between;margin-top:10px;flex-wrap:wrap">
+        <div class="chips" id="aspect" role="radiogroup" aria-label="Тема">
+          <button class="chip" data-a="general">Общее</button>
+          <button class="chip" data-a="love">Любовь</button>
+          <button class="chip" data-a="work">Дело</button>
+        </div>
+      </div>
+      <div class="chips" id="mode" style="margin-top:10px" role="radiogroup" aria-label="Способ">
+        <button class="chip" data-m="auto">Разложить сразу</button>
+        <button class="chip" data-m="pick">Тянуть самому</button>
+      </div>
+    </div>
+
+    <div class="spreads" id="spreads"></div>
+  </section>
+
+  <!-- РАСКЛАД -->
+  <section id="v-spread" class="view">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <button class="btn" id="backHome">← Назад</button>
+      <h2 class="goldtext" id="spTitle" style="font-size:1.15rem;text-align:center;flex:1;line-height:1.25"></h2>
+      <span style="width:40px"></span>
+    </div>
+    <div id="spQ" class="qshow"></div>
+    <div id="stage"></div>
+    <div id="reading"></div>
+  </section>
+
+  <!-- ЖУРНАЛ -->
+  <section id="v-journal" class="view">
+    <header class="top"><h1 class="goldtext" style="font-size:1.6rem">Журнал</h1><div class="sub">хранится только на этом устройстве</div></header>
+    <div id="jlist"></div>
+    <div class="panel">
+      <h2>Резервная копия</h2>
+      <p class="small muted" style="margin-top:0">Журнал живёт в памяти браузера. Сохраните его в файл, чтобы не потерять при очистке или смене телефона.</p>
+      <div class="btns">
+        <button class="btn" id="exp">Сохранить в файл</button>
+        <button class="btn" id="impBtn">Загрузить из файла</button>
+        <input type="file" id="imp" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОЛОДА -->
+  <section id="v-lib" class="view">
+    <header class="top"><h1 class="goldtext" style="font-size:1.6rem">Колода</h1><div class="sub">78 карт и их значения</div></header>
+    <input type="search" id="search" placeholder="Поиск: имя или ключевое слово" style="margin-bottom:10px">
+    <div class="chips" id="suitf" style="margin-bottom:14px">
+      <button class="chip on" data-s="">Все</button><button class="chip" data-s="major">Старшие</button><button class="chip" data-s="wands">Жезлы</button><button class="chip" data-s="cups">Кубки</button><button class="chip" data-s="swords">Мечи</button><button class="chip" data-s="pentacles">Пентакли</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- НАСТРОЙКИ -->
+  <section id="v-set" class="view">
+    <header class="top"><h1 class="goldtext" style="font-size:1.6rem">Настройки</h1></header>
+    <div class="panel"><h2>Рубашка карт</h2><div class="backs" id="backs"></div></div>
+    <div class="panel">
+      <div class="set"><div>Перевёрнутые карты<div class="small muted">Карта может выпасть вверх ногами — у неё своё значение</div></div><button class="sw" id="sRev" aria-label="Перевёрнутые карты"></button></div>
+      <div class="set"><div>Блеск золота<div class="small muted">Отблеск при наклоне телефона</div></div><button class="sw" id="sShine" aria-label="Блеск золота"></button></div>
+      <div class="set"><div>Крупный текст</div><button class="sw" id="sBig" aria-label="Крупный текст"></button></div>
+    </div>
+    <div class="panel small">
+      <h2>О приложении</h2>
+      <p>Бесплатно, без рекламы и регистрации. Работает без интернета. Вопросы и журнал никуда не отправляются.</p>
+      <p><b>Рисунки:</b> Памела Колман Смит, колода 1909 года (печать «Roses &amp; Lilies»), сканы из Wikimedia Commons, общественное достояние. Золотая обработка сделана для этого приложения.</p>
+      <p><b>Толкования</b> написаны для этого приложения по мотивам книги А. Э. Уэйта «Иллюстрированный ключ к Таро» (1910).</p>
+      <p><b>Случайность:</b> колоду тасует криптографический генератор устройства.</p>
+      <p class="muted">Карты — повод задуматься, а не предсказание. Решения о здоровье, деньгах и законе принимайте вместе со специалистами.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="16" rx="1.5" transform="rotate(-8 9 11)"/><rect x="10" y="5" width="10" height="16" rx="1.5" transform="rotate(8 15 13)"/></svg>Расклад</button>
+  <button data-v="journal"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Журнал</button>
+  <button data-v="lib"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Колода</button>
+  <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Настройки</button>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><button class="x" id="mx" aria-label="Закрыть">✕</button><div id="mbody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const T=[];
+// Старшие арканы. Поля: id, имя, ключи прямо, ключи перевёрнуто, прямое, перевёрнутое, любовь, дело, совет
+T.push(
+["m00","Шут","начало, свобода, доверие, спонтанность","безрассудство, легкомыслие, страх шагнуть",
+"Новый путь начинается прямо сейчас. Шут идёт налегке, не зная, что впереди, — и в этом его сила: открытость, доверие жизни, готовность к приключению.",
+"Шаг без оглядки грозит обернуться падением. Либо вы действуете слишком беспечно, либо, наоборот, так боитесь ошибки, что не решаетесь начать.",
+"Лёгкие, свежие отношения без груза прошлого; возможна внезапная встреча. Не торопитесь с обязательствами, но и не закрывайтесь.",
+"Новый проект, смена сферы, свободный формат работы. Хорошо для старта, плохо для расчётов — проверьте детали.",
+"Доверьтесь любопытству, но посмотрите под ноги."],
+["m01","Маг","воля, мастерство, действие, ресурсы","манипуляция, неуверенность, растраченный талант",
+"У вас есть всё нужное: инструменты, знания, сила намерения. Маг соединяет небо и землю — замысел становится делом, если направить волю.",
+"Силы есть, но они уходят в пустоту или в обман. Остерегайтесь хитрецов вокруг и собственного соблазна добиться своего нечестно.",
+"Вы способны очаровать и повести за собой. Перевёрнутая карта — предупреждение о неискренности одного из партнёров.",
+"Время действовать самому: переговоры, презентация, запуск. Умение и инициатива решают исход.",
+"Решите, чего хотите, и сделайте первый шаг сегодня."],
+["m02","Верховная Жрица","интуиция, тайна, тишина, внутреннее знание","скрытность, подавленные чувства, отрыв от себя",
+"Ответ уже есть внутри, но он не громкий. Жрица хранит завесу тайны: наблюдайте, слушайте сны и предчувствия, не спешите действовать.",
+"Вы не слышите себя или прячете то, что чувствуете. Возможны секреты, недомолвки, поверхностные суждения вместо глубины.",
+"Невысказанные чувства, платоническая связь, притяжение на расстоянии. Не всё раскрыто — дайте отношениям время.",
+"Изучайте, собирайте сведения, не раскрывайте планы раньше времени. Хорошо для исследований и обучения.",
+"Помолчите и прислушайтесь к первому ощущению."],
+["m03","Императрица","изобилие, плодородие, забота, красота","зависимость, застой, удушающая опека",
+"Пора цветения и роста. Императрица — мать-природа: щедрость, чувственность, творчество, всё, что рождается и зреет.",
+"Рост остановился: силы уходят на чужие нужды или на излишества. Заботу о других легко превратить в контроль, а о себе — забыть.",
+"Тёплые, нежные отношения, забота, возможна беременность или создание дома. Перевёрнутая — ревность, привязанность без свободы.",
+"Плодотворный период: проекты приносят результат, творческие идеи находят отклик. Деньги приходят через то, что вы растите.",
+"Позаботьтесь о теле и дайте делу время созреть."],
+["m04","Император","порядок, власть, структура, ответственность","деспотизм, жёсткость, потеря контроля",
+"Нужны твёрдая рука и ясные правила. Император строит государство: дисциплина, план, защита своего — опора, на которой всё держится.",
+"Власть превращается в давление, а порядок — в клетку. Или наоборот: нет опоры, некому взять ответственность.",
+"Надёжный партнёр, устойчивый союз, роль защитника. Перевёрнутая — властность, холодность, борьба за главенство.",
+"Руководство, карьерный рост, работа с начальством и государством. Действуйте по плану, опирайтесь на факты.",
+"Наведите порядок и возьмите ответственность на себя."],
+["m05","Иерофант","традиция, учитель, вера, правила общества","бунт, догмы, ложный наставник",
+"Путь проходит через проверенное: учение, обычай, наставника. Иерофант соединяет человека с общиной и её мудростью.",
+"Правила стали мёртвой буквой — или вы чувствуете, что пора идти своим путём вопреки им. Остерегайтесь тех, кто требует слепой веры.",
+"Традиционный союз, брак, отношения с одобрения близких. Перевёрнутая — нестандартный союз или конфликт с ожиданиями семьи.",
+"Обучение, наставничество, большие организации, официальные процедуры. Лучше действовать по принятым правилам.",
+"Найдите того, кто уже прошёл этот путь, и спросите."],
+["m06","Влюблённые","любовь, выбор, союз, ценности","разлад, неверный выбор, несогласие с собой",
+"Встреча и выбор сердца. Влюблённые — это и любовь, и решение, которое определяет путь: что для вас по-настоящему ценно.",
+"Разлад между желаниями и ценностями, раздвоение, искушение. Выбор сделан не сердцем или откладывается.",
+"Сильное взаимное чувство, гармония, глубокая близость. Перевёрнутая — охлаждение, третий лишний, несовпадение целей.",
+"Партнёрство, важное решение о направлении. Выбирайте то, во что верите, а не то, что выгодно сейчас.",
+"Сделайте выбор, под которым сможете подписаться всем сердцем."],
+["m07","Колесница","победа, воля, движение, самообладание","потеря направления, агрессия, застревание",
+"Вперёд, к цели. Колесница едет, когда возничий держит в узде противоположные силы: собранность и решимость дают победу.",
+"Кони тянут в разные стороны: силы распылены, цели нет, или напор переходит в грубость. Возможны задержки в пути.",
+"Отношения требуют усилий и ведения; кто-то из партнёров берёт курс. Перевёрнутая — борьба за контроль.",
+"Успех через упорство, конкуренцию, быстрые решения. Хороша для поездок, переездов, запуска.",
+"Определите одну цель и держите курс."],
+["m08","Сила","мужество, мягкость, терпение, самообладание","сомнение, слабость, вспышки гнева",
+"Сила здесь — не кулак, а мягкая рука, укрощающая льва. Терпение, внутреннее мужество и доброта справятся с тем, что не взять напором.",
+"Страх или раздражение берут верх. Вы сомневаетесь в себе или пытаетесь подавить чувства вместо того, чтобы с ними подружиться.",
+"Нежность и выдержка укрепляют союз; страсть под контролем. Перевёрнутая — неуверенность, ревность, вспышки.",
+"Спокойная настойчивость побеждает. Трудного человека или задачу можно приручить терпением.",
+"Будьте мягкими с собой и твёрдыми в намерении."],
+["m09","Отшельник","уединение, поиск, мудрость, внутренний свет","изоляция, одиночество, бегство от людей",
+"Время уйти в тишину и поискать ответ внутри. Отшельник светит фонарём себе и тем, кто идёт следом: опыт превращается в мудрость.",
+"Уединение превратилось в изоляцию. Или наоборот: вы бежите от себя в суету и не даёте себе подумать.",
+"Пауза в отношениях, потребность побыть одному. Перевёрнутая — одиночество, закрытость, отчуждение.",
+"Работа в одиночку, исследование, экспертиза. Не время для шумных кампаний.",
+"Выделите время побыть одному и честно подумать."],
+["m10","Колесо Фортуны","судьба, поворот, циклы, удача","невезение, сопротивление переменам, повтор",
+"Колесо повернулось. Обстоятельства меняются сами — часто к лучшему; то, что было внизу, поднимается. Ловите момент.",
+"Полоса неудач или повторение старого круга. Сопротивление переменам только усиливает их тяжесть.",
+"Судьбоносная встреча или поворот в отношениях. Перевёрнутая — старый сценарий повторяется.",
+"Неожиданный шанс, смена условий. Будьте гибки: ветер переменился.",
+"Примите перемену и используйте её."],
+["m11","Справедливость","честность, равновесие, закон, последствия","несправедливость, предвзятость, уклонение от ответственности",
+"Всё возвращается по заслугам. Справедливость взвешивает трезво: честное решение, договор, суд, ответственность за свои поступки.",
+"Нарушено равновесие: обман, необъективность, затянутые разбирательства. Возможно, вы не признаёте своей доли вины.",
+"Честные, равные отношения; решение по совести. Перевёрнутая — перекос, несправедливые упрёки.",
+"Договоры, юридические вопросы, проверки. Документы — в порядок, условия — прозрачные.",
+"Будьте честны — прежде всего с собой."],
+["m12","Повешенный","пауза, жертва, новый взгляд, отпускание","застой, бессмысленная жертва, упрямство",
+"Иногда нужно остановиться и посмотреть на мир вверх ногами. Добровольная пауза открывает новый взгляд и освобождает от лишнего.",
+"Застой без смысла: вы ждёте, жертвуете, но ничего не меняется. Или упрямо цепляетесь за то, что пора отпустить.",
+"Ожидание, неопределённость, жертва ради другого. Перевёрнутая — вы застряли в отношениях, которые не двигаются.",
+"Проект на паузе; торопить бесполезно. Используйте время, чтобы пересмотреть подход.",
+"Отпустите контроль и посмотрите с другой стороны."],
+["m13","Смерть","конец, преображение, переход, освобождение","страх перемен, цепляние, затянутый конец",
+"Что-то заканчивается, чтобы началось новое. Смерть в таро — редко буквальная: это преображение, конец главы, сброс старой кожи.",
+"Вы держитесь за отжившее, и конец затягивается. Сопротивление делает переход мучительнее.",
+"Отношения переходят в новую форму или завершаются. Перевёрнутая — страх отпустить, жизнь прошлым.",
+"Закрытие проекта, смена работы, реорганизация. Расчистите место для нового.",
+"Позвольте закончиться тому, что уже закончилось."],
+["m14","Умеренность","мера, гармония, терпение, исцеление","крайности, нетерпение, разлад",
+"Ангел переливает воду из чаши в чашу: смешивает противоположности в нужной пропорции. Умеренность, терпение, золотая середина.",
+"Нарушена мера: спешка, излишества, качели от одной крайности к другой.",
+"Спокойная, гармоничная связь, примирение, взаимная подстройка. Перевёрнутая — разлад, нетерпение.",
+"Сотрудничество, постепенный рост, поиск компромисса. Не форсируйте.",
+"Ищите середину и действуйте понемногу."],
+["m15","Дьявол","зависимость, соблазн, материальность, тень","освобождение, разрыв цепей, осознание",
+"Цепи на шеях свободны — их можно снять, но люди не замечают. Дьявол показывает зависимости, страсти, страхи и игры власти.",
+"Цепи ослабли: вы видите, что держит вас, и начинаете освобождаться. Это шанс выйти из нездоровой ситуации.",
+"Сильная страсть, притяжение, но и созависимость, ревность, контроль. Перевёрнутая — выход из токсичной связи.",
+"Деньги, жадность, кабальные условия, нечестные игры. Проверьте, не работаете ли вы на цепи.",
+"Назовите свою цепь — и проверьте, заперт ли замок."],
+["m16","Башня","крушение, внезапность, откровение, освобождение","страх катастрофы, отложенный кризис",
+"Молния бьёт в башню, построенную на ложном основании. Внезапные перемены рушат иллюзии — больно, но после остаётся правда.",
+"Кризис назревает, но вы пытаетесь его отсрочить. Или разрушение происходит медленно, изнутри.",
+"Резкий разрыв, вскрывшаяся правда, бурная ссора. Перевёрнутая — избегание неизбежного разговора.",
+"Внезапные изменения: увольнение, крах плана, реструктуризация. Освобождает место для честного начала.",
+"Не держитесь за стены, которые уже падают."],
+["m17","Звезда","надежда, вдохновение, исцеление, вера","уныние, разочарование, потеря веры",
+"После бури — тихий свет звезды. Надежда возвращается, раны заживают, будущее видится ясным и светлым.",
+"Надежда потускнела: уныние, неверие в себя. Свет есть, но вы его сейчас не видите.",
+"Исцеление после трудного периода, искренность, духовная близость. Перевёрнутая — разочарование.",
+"Вдохновение, творческий рост, признание. Хорошо для долгих целей.",
+"Верьте, что всё наладится, и сделайте шаг навстречу."],
+["m18","Луна","иллюзии, страхи, интуиция, неясность","прояснение, выход из тумана, отступающий страх",
+"Дорога в лунном свете: всё неясно, тени пугают, легко ошибиться. Доверяйте интуиции, но не верьте всему, что видите.",
+"Туман рассеивается: страхи отступают, обман раскрывается, становится понятнее.",
+"Неопределённость, недомолвки, ревность, фантазии. Перевёрнутая — правда выходит наружу.",
+"Неясные условия, скрытые мотивы. Не подписывайте важного, пока не проясните.",
+"Не принимайте решений в тумане — подождите рассвета."],
+["m19","Солнце","радость, успех, ясность, жизненная сила","временные тучи, самоуверенность, задержка радости",
+"Самая светлая карта колоды. Радость, успех, тепло, ясность — всё получается, как у ребёнка на коне под солнцем.",
+"Радость есть, но приглушена: мелкие задержки или излишняя самоуверенность. Солнце всё равно светит за облаками.",
+"Счастливые, открытые отношения, взаимность, радость в семье, дети.",
+"Успех, признание, удачное завершение. Хорошо для любых начинаний.",
+"Радуйтесь открыто и делитесь теплом."],
+["m20","Суд","пробуждение, призыв, итог, обновление","самоосуждение, глухота к призыву, сомнения",
+"Звучит труба: время подвести итоги и проснуться к новой жизни. Суд — это призвание, второй шанс, решение, которое меняет всё.",
+"Вы не слышите зова или слишком строго судите себя. Прошлое не отпускает, решение откладывается.",
+"Возвращение, прощение, новый этап отношений. Перевёрнутая — старые обиды мешают.",
+"Важное решение, оценка итогов, новая ступень. Отвечайте на призыв.",
+"Простите себя и ответьте на то, что вас зовёт."],
+["m21","Мир","завершение, целостность, достижение, путешествие","незавершённость, задержка, нехватка последнего шага",
+"Круг замкнулся: цель достигнута, всё на своих местах. Мир — целостность, исполнение, награда за пройденный путь.",
+"Почти готово, но не хватает последнего шага. Незакрытые дела мешают перейти к новому.",
+"Гармония, зрелый союз, ощущение «мы — одно целое». Перевёрнутая — что-то не договорено.",
+"Успешное завершение, международные связи, выход на новый уровень.",
+"Завершите начатое и отпразднуйте."]
+);
+// Жезлы — огонь: воля, дела, энергия, рост
+T.push(
+["wands01","Туз Жезлов","искра, начало, вдохновение, энергия","задержка, нет сил, ложный старт",
+"Из облака протянута рука с цветущим жезлом: новая энергия, идея, предприятие. Огонь загорелся — его можно раздуть.",
+"Искра не разгорается: нет сил, мешают задержки, вдохновение быстро гаснет.",
+"Страсть, влечение, новое увлечение. Перевёрнутая — пыл угас.",
+"Новый проект, предложение, творческий старт.",
+"Начните, пока горит."],
+["wands02","Двойка Жезлов","план, выбор пути, горизонт, власть","страх неизвестного, нерешительность",
+"Человек с глобусом в руке смотрит вдаль: мир в руках, нужно выбрать направление. Время планировать.",
+"Боязнь выйти за пределы привычного; планы остаются на бумаге.",
+"Выбор между знакомым и новым; планы на общее будущее.",
+"Стратегия, расширение, поездки, партнёрства на расстоянии.",
+"Решите, куда расширяться, и составьте план."],
+["wands03","Тройка Жезлов","ожидание, перспектива, расширение","задержки, разочарование в результатах",
+"Корабли уже в море: дело запущено, вы ждёте результатов и смотрите дальше. Горизонт открыт.",
+"Задержки, плохие новости издалека, план не оправдывает ожиданий.",
+"Отношения растут; возможно, на расстоянии.",
+"Торговля, экспорт, рост, первые плоды.",
+"Смотрите дальше, чем на завтра."],
+["wands04","Четвёрка Жезлов","праздник, дом, гармония, стабильность","временная нестабильность, неурядицы дома",
+"Гирлянда на четырёх жезлах, люди празднуют: радость, мир в доме, заслуженный отдых.",
+"Праздник омрачён мелкими неурядицами, но основа надёжна.",
+"Свадьба, помолвка, новоселье, счастье семьи.",
+"Завершение этапа, корпоратив, удачное открытие.",
+"Отпразднуйте то, чего уже достигли."],
+["wands05","Пятёрка Жезлов","соперничество, споры, суета, конкуренция","избегание конфликта, внутренняя борьба",
+"Пятеро размахивают жезлами: спор, состязание, сумбур. Это скорее игра сил, чем настоящая вражда.",
+"Конфликт затихает или уходит внутрь; споров избегают ценой правды.",
+"Ссоры по мелочам, несовпадение желаний.",
+"Конкуренция, споры в команде, борьба за место.",
+"Спорьте за дело, а не за самолюбие."],
+["wands06","Шестёрка Жезлов","победа, признание, успех, уверенность","гордыня, падение, нет признания",
+"Всадник с венком едет среди толпы: победа, общественное признание, хорошие новости.",
+"Успех запаздывает или кружит голову; возможна зависть окружающих.",
+"Вас ценят и гордятся вами.",
+"Повышение, награда, успешный проект.",
+"Примите похвалу и не останавливайтесь."],
+["wands07","Семёрка Жезлов","оборона, стойкость, отстаивание позиций","усталость, сдача позиций, сомнение",
+"Человек на возвышении отбивается от шести жезлов: позиция выгодная, но её надо отстоять.",
+"Силы на исходе, хочется сдаться; давление слишком велико.",
+"Защищать отношения от вмешательства.",
+"Конкуренция, защита своего проекта или идеи.",
+"Стойте на своём — у вас преимущество."],
+["wands08","Восьмёрка Жезлов","скорость, новости, движение, полёт","задержки, спешка, неразбериха",
+"Восемь жезлов летят по воздуху: всё ускоряется, приходят известия, дела быстро движутся к цели.",
+"Задержки, отменённые поездки, суматоха без результата.",
+"Стремительное развитие, письма и звонки.",
+"Быстрые решения, командировки, срочные задачи.",
+"Действуйте быстро, пока ветер попутный."],
+["wands09","Девятка Жезлов","стойкость, бдительность, последний рубеж","изнеможение, паранойя, упрямство",
+"Раненый, но стоящий: позади много битв, впереди последняя. Сил хватит, если не расслабляться.",
+"Усталость переходит в подозрительность; вы обороняетесь даже там, где нет угрозы.",
+"Осторожность после старых ран.",
+"Почти у цели; держитесь.",
+"Ещё одно усилие — и рубеж взят."],
+["wands10","Десятка Жезлов","бремя, перегрузка, ответственность","сброс ноши, делегирование, срыв",
+"Человек тащит охапку жезлов и не видит дороги: взято слишком много. Цель близка, но груз тяжёл.",
+"Ноша становится невыносимой — или вы наконец решаете её разделить.",
+"Один тянет отношения за двоих.",
+"Перегруз, лишние обязанности, выгорание.",
+"Отдайте часть ноши другим."],
+["wands11","Паж Жезлов","любопытство, весть, энтузиазм, поиск","поверхностность, плохие вести, нетерпение",
+"Юноша рассматривает жезл с интересом: новая идея, приятная новость, жажда открытий.",
+"Энтузиазм без дела, неприятные известия, детская нетерпеливость.",
+"Флирт, новое знакомство, весточка.",
+"Начинающий, стажировка, творческая идея.",
+"Исследуйте, но доводите до конца."],
+["wands12","Рыцарь Жезлов","страсть, порыв, приключение, переезд","безрассудство, вспыльчивость, неустойчивость",
+"Всадник мчится вперёд: смелость, энергия, жажда перемен и приключений.",
+"Порыв без плана; горячность, разбросанность, обещания на ветер.",
+"Страстный, но непостоянный роман.",
+"Смелый рывок, переезд, командировка.",
+"Двигайтесь смело, но решите куда."],
+["wands13","Королева Жезлов","уверенность, тепло, обаяние, независимость","ревность, раздражительность, неуверенность",
+"Королева с подсолнухом и чёрной кошкой: яркая, тёплая, уверенная в себе женщина или такая энергия в вас.",
+"Огонь обжигает: ревность, вспыльчивость, требовательность.",
+"Обаяние, страсть, тепло в доме.",
+"Лидерство, харизма, самостоятельные проекты.",
+"Будьте собой — это притягивает."],
+["wands14","Король Жезлов","лидерство, видение, решительность, честь","властность, нетерпимость, импульсивность",
+"Король смотрит вперёд: вдохновляющий лидер, предприниматель, человек с ясным видением.",
+"Лидер становится деспотом или действует сгоряча.",
+"Щедрый, страстный партнёр.",
+"Руководство, бизнес, смелые решения.",
+"Ведите людей примером."]
+);
+// Кубки — вода: чувства, любовь, интуиция, отношения
+T.push(
+["cups01","Туз Кубков","любовь, переполненность чувствами, начало","пустота, закрытое сердце, неразделённость",
+"Из чаши бьют пять струй, голубь несёт облатку: сердце открывается, приходит любовь, радость, духовный дар.",
+"Чувства блокированы или изливаются впустую; пустота внутри.",
+"Начало любви, примирение, нежность.",
+"Работа, которая радует; творческий подъём.",
+"Откройте сердце."],
+["cups02","Двойка Кубков","союз, взаимность, притяжение, партнёрство","разлад, неравенство, разрыв",
+"Двое обмениваются чашами: взаимная симпатия, союз, договор, примирение.",
+"Нарушена взаимность: ссора, недоверие, охлаждение.",
+"Взаимная любовь, помолвка, родство душ.",
+"Удачное партнёрство, сотрудничество.",
+"Сделайте шаг навстречу."],
+["cups03","Тройка Кубков","дружба, праздник, радость, общность","излишества, сплетни, третий лишний",
+"Три девушки поднимают чаши: праздник, дружба, радость встречи, удачное завершение.",
+"Веселье через край, сплетни, соперничество между друзьями.",
+"Радость, свадьба, но перевёрнутая — третий в отношениях.",
+"Командный успех, корпоратив, сеть знакомств.",
+"Порадуйтесь вместе с близкими."],
+["cups04","Четвёрка Кубков","апатия, пресыщение, упущенное предложение","пробуждение, новый интерес",
+"Человек под деревом не замечает протянутой чаши: скука, недовольство, вы не видите возможностей.",
+"Выход из апатии: вы снова замечаете, что предлагает жизнь.",
+"Скука в отношениях, равнодушие.",
+"Потеря интереса к работе; новое предложение рядом.",
+"Посмотрите, что вам уже протягивают."],
+["cups05","Пятёрка Кубков","потеря, сожаление, печаль","принятие, исцеление, движение дальше",
+"Фигура в чёрном оплакивает три пролитые чаши, не видя двух целых позади. Утрата реальна, но не всё потеряно.",
+"Горе отпускает: принятие, прощение, возвращение к жизни.",
+"Разочарование, расставание, сожаление.",
+"Неудача, которая учит.",
+"Оглянитесь — две чаши ещё стоят."],
+["cups06","Шестёрка Кубков","ностальгия, детство, невинность, прошлое","жизнь прошлым, взросление",
+"Дети и цветы в чашах: воспоминания, тёплое прошлое, простая доброта, встреча со старым другом.",
+"Цепляние за прошлое мешает жить; или вы наконец взрослеете.",
+"Вернувшаяся любовь, первая любовь.",
+"Возвращение к старым проектам и связям.",
+"Возьмите из прошлого тепло, а не тяжесть."],
+["cups07","Семёрка Кубков","мечты, иллюзии, выбор, соблазны","ясность, решимость, отказ от иллюзий",
+"Семь чаш в облаках с чудесами: фантазии, слишком много вариантов, легко выбрать мираж.",
+"Иллюзии рассеиваются, выбор становится ясным.",
+"Идеализация, фантазии о партнёре.",
+"Много идей, мало дела; не распыляйтесь.",
+"Выберите одно реальное."],
+["cups08","Восьмёрка Кубков","уход, поиск смысла, оставить позади","страх уйти, бесцельность",
+"Человек уходит от восьми чаш в ночь: то, что есть, больше не наполняет. Пора искать глубже.",
+"Боязнь уйти или метания без цели.",
+"Уход из отношений, которые исчерпали себя.",
+"Смена работы ради смысла.",
+"Уходите, если сердце уже ушло."],
+["cups09","Девятка Кубков","исполнение желаний, довольство, удовольствие","самодовольство, излишества",
+"Довольный человек перед девятью чашами — «карта желаний»: задуманное сбывается.",
+"Удовольствие без меры, внешнее благополучие при внутренней пустоте.",
+"Удовлетворённость, счастье.",
+"Успех, достаток.",
+"Загадайте — и позвольте себе получить."],
+["cups10","Десятка Кубков","семейное счастье, гармония, радуга","разлад в семье, несбывшиеся ожидания",
+"Радуга из чаш над счастливой семьёй: любовь, дом, эмоциональная полнота.",
+"Раскол в семье, ожидания не совпадают с реальностью.",
+"Прочная любовь, семья.",
+"Работа в дружном коллективе.",
+"Цените тех, кто рядом."],
+["cups11","Паж Кубков","нежность, мечтательность, весть о чувствах","эмоциональная незрелость, разочарование",
+"Юноша смотрит на рыбку в чаше: сюрприз, творческая идея, нежное послание.",
+"Капризность, обидчивость, мечты без опоры.",
+"Признание в чувствах, романтическая весть.",
+"Творческое предложение, учёба.",
+"Прислушайтесь к неожиданному чувству."],
+["cups12","Рыцарь Кубков","романтика, предложение, обаяние","непостоянство, обман, пустые обещания",
+"Рыцарь едет медленно, протягивая чашу: романтик, приглашение, предложение от сердца.",
+"Очаровательный, но ненадёжный; обещания без дела.",
+"Ухаживание, предложение.",
+"Творческие предложения, дипломатия.",
+"Следуйте сердцу, но проверьте обещания."],
+["cups13","Королева Кубков","сострадание, интуиция, забота, глубина","эмоциональная зависимость, обидчивость",
+"Королева смотрит в узорную чашу: чуткость, интуиция, умение чувствовать других.",
+"Чувства захлёстывают; жертвенность, нестабильность.",
+"Нежный, заботливый партнёр.",
+"Помогающие профессии, творчество.",
+"Доверьтесь чувствам, но берегите границы."],
+["cups14","Король Кубков","эмоциональная зрелость, мудрость, спокойствие","подавленные чувства, манипуляция",
+"Король на троне посреди бурного моря спокоен: владеет чувствами, мудр и великодушен.",
+"Сдержанность переходит в холодность или манипуляцию чувствами.",
+"Зрелый, надёжный партнёр.",
+"Мудрый руководитель, советник.",
+"Сохраняйте спокойствие в бурю."]
+);
+// Мечи — воздух: мысли, конфликты, правда, решения
+T.push(
+["swords01","Туз Мечей","ясность, правда, прорыв, решение","путаница, жестокость, ложная победа",
+"Рука держит меч, увенчанный короной: ясная мысль рассекает туман, истина побеждает.",
+"Мысли путаются; сила слова обращена во вред.",
+"Честный разговор, ясность в отношениях.",
+"Прорыв, новая идея, победа в споре.",
+"Скажите правду ясно."],
+["swords02","Двойка Мечей","тупик, нерешительность, перемирие","решение, раскрытие правды, перегрузка",
+"Женщина с завязанными глазами держит два меча: выбор отложен, чувства заблокированы, хрупкое равновесие.",
+"Повязка спадает: приходится решать, правда раскрывается.",
+"Избегание, «вооружённое перемирие».",
+"Тупик, нужно больше информации.",
+"Снимите повязку и посмотрите."],
+["swords03","Тройка Мечей","боль, разбитое сердце, печаль","исцеление, прощение",
+"Сердце пронзено тремя мечами под дождём: горе, разочарование, болезненная правда.",
+"Боль отступает, начинается исцеление.",
+"Расставание, ревность, обида.",
+"Неприятные новости, разочарование.",
+"Дайте себе погоревать — это пройдёт."],
+["swords04","Четвёрка Мечей","отдых, восстановление, пауза","беспокойство, выгорание, возвращение к делам",
+"Рыцарь покоится в храме: перерыв, отдых, восстановление сил после борьбы.",
+"Нет отдыха — грозит выгорание; или пора возвращаться к делам.",
+"Пауза в отношениях.",
+"Отпуск, больничный, тайм-аут.",
+"Отдохните, прежде чем действовать."],
+["swords05","Пятёрка Мечей","конфликт, поражение, победа любой ценой","примирение, сожаление",
+"Победитель собирает мечи, побеждённые уходят: выигрыш, который не принесёт радости.",
+"Желание примириться, признание ошибок.",
+"Ссора, в которой нет победителей.",
+"Нечестная конкуренция, интриги.",
+"Спросите себя, стоит ли эта победа потерь."],
+["swords06","Шестёрка Мечей","переход, уход от трудностей, путь","застревание, тяжёлый багаж",
+"Лодка везёт людей к спокойному берегу: переход к лучшему, хоть и с грустью.",
+"Не получается уйти; прошлое тянет назад.",
+"Отношения выходят из бури.",
+"Переезд, смена работы, поездка.",
+"Двигайтесь к тихой воде."],
+["swords07","Семёрка Мечей","хитрость, скрытность, стратегия","раскаяние, разоблачение",
+"Человек уносит мечи украдкой: хитрость, обман или одиночная стратегия.",
+"Тайное становится явным; совесть просит признаться.",
+"Недомолвки, неверность.",
+"Будьте осторожны с договорами.",
+"Проверьте, кто играет нечестно — и не вы ли."],
+["swords08","Восьмёрка Мечей","ограничения, беспомощность, ловушка ума","освобождение, новый взгляд",
+"Связанная женщина среди мечей — но путь открыт: клетку держат страхи и мысли.",
+"Путы ослабевают, вы видите выход.",
+"Ощущение ловушки в отношениях.",
+"Чувство безвыходности на работе.",
+"Сделайте шаг — путы слабее, чем кажется."],
+["swords09","Девятка Мечей","тревога, бессонница, кошмары","надежда, отпускание страхов",
+"Человек сидит в постели, закрыв лицо: ночные тревоги, вина, страх хуже реальности.",
+"Худшее позади; тревога слабеет.",
+"Тревога и вина в отношениях.",
+"Стресс, переутомление.",
+"Поделитесь страхом — днём он меньше."],
+["swords10","Десятка Мечей","конец, дно, крах","восстановление, худшее позади",
+"Человек пронзён десятью мечами, но на горизонте рассвет: хуже уже не будет, глава закрыта.",
+"Восстановление, подъём со дна.",
+"Окончательный разрыв.",
+"Провал, после которого можно начать заново.",
+"Признайте конец — и встречайте рассвет."],
+["swords11","Паж Мечей","любопытство, бдительность, новые идеи","сплетни, колкость",
+"Юноша с мечом наготове: острый ум, наблюдательность, жажда знаний.",
+"Сплетни, острый язык, слежка.",
+"Выяснения, проверки.",
+"Учёба, анализ, исследование.",
+"Спрашивайте, но не сплетничайте."],
+["swords12","Рыцарь Мечей","натиск, решительность, амбиции","безрассудство, агрессия",
+"Рыцарь мчится в бой: стремительность, прямота, напор.",
+"Действие без раздумий, резкость, разрушительность.",
+"Резкий, но честный партнёр.",
+"Быстрые решения, жёсткая конкуренция.",
+"Действуйте, но смотрите, кого задеваете."],
+["swords13","Королева Мечей","проницательность, независимость, честность","холодность, горечь",
+"Королева с поднятым мечом: ясный ум, прямота, опыт, который сделал её мудрой.",
+"Ясность превращается в холод и язвительность.",
+"Независимость, прямота в чувствах.",
+"Профессионализм, аналитика, юриспруденция.",
+"Говорите прямо, но не жестоко."],
+["swords14","Король Мечей","разум, власть, справедливость, логика","тирания, манипуляции",
+"Король с мечом правосудия: интеллект, принципиальность, объективность.",
+"Холодный расчёт, злоупотребление властью.",
+"Рациональный партнёр.",
+"Эксперт, юрист, руководитель.",
+"Решайте головой, по правилам."]
+);
+// Пентакли — земля: деньги, тело, работа, дом
+T.push(
+["pentacles01","Туз Пентаклей","возможность, процветание, начало","упущенный шанс, жадность",
+"Рука протягивает монету над садом: новая материальная возможность, прочное начало.",
+"Шанс упущен или используется жадно.",
+"Надёжное начало отношений.",
+"Новая работа, деньги, инвестиция.",
+"Посадите семя — оно вырастет."],
+["pentacles02","Двойка Пентаклей","баланс, гибкость, жонглирование","перегруз, хаос в делах",
+"Юноша жонглирует двумя монетами в ленте бесконечности: гибкость, умение совмещать.",
+"Не успеваете; дела валятся из рук.",
+"Баланс между любовью и обязанностями.",
+"Многозадачность, колебания доходов.",
+"Расставьте приоритеты."],
+["pentacles03","Тройка Пентаклей","мастерство, сотрудничество, работа","халтура, разлад в команде",
+"Мастер работает в соборе, советуясь с заказчиками: признание навыков, слаженная работа.",
+"Плохая организация, нет взаимопонимания.",
+"Строить отношения вместе.",
+"Командный проект, повышение квалификации.",
+"Делайте хорошо — это заметят."],
+["pentacles04","Четвёрка Пентаклей","бережливость, контроль, удержание","жадность, страх потери",
+"Человек вцепился в монеты: стабильность через накопление и контроль.",
+"Скупость или, наоборот, бездумная трата.",
+"Собственничество, ревность.",
+"Экономия, сохранение капитала.",
+"Держите, но не душите."],
+["pentacles05","Пятёрка Пентаклей","нужда, трудности, изоляция","восстановление, помощь",
+"Двое бредут в снегу мимо освещённого окна: нужда, болезнь, чувство отверженности. Помощь рядом.",
+"Худшее позади, приходит поддержка.",
+"Трудности вместе — или одиночество.",
+"Финансовые трудности, потеря работы.",
+"Попросите о помощи — дверь открыта."],
+["pentacles06","Шестёрка Пентаклей","щедрость, помощь, обмен","долги, неравенство",
+"Человек раздаёт монеты нуждающимся: щедрость, баланс давать и брать.",
+"Помощь с условиями; долги, зависимость.",
+"Взаимная поддержка; или неравенство.",
+"Гранты, премии, справедливая оплата.",
+"Давайте и принимайте по чести."],
+["pentacles07","Семёрка Пентаклей","терпение, оценка, ожидание урожая","нетерпение, бесполезные усилия",
+"Садовник смотрит на куст с монетами: вложенный труд растёт, нужно время.",
+"Результата нет; усилия не туда.",
+"Отношения требуют терпения.",
+"Долгосрочные вложения.",
+"Оцените, куда тратите силы."],
+["pentacles08","Восьмёрка Пентаклей","усердие, ремесло, обучение","рутина, небрежность",
+"Ремесленник вырезает монету за монетой: прилежание, мастерство, рост через практику.",
+"Работа без души или халтура.",
+"Работа над отношениями.",
+"Учёба, повышение мастерства.",
+"Совершенствуйтесь каждый день."],
+["pentacles09","Девятка Пентаклей","достаток, независимость, изящество","зависимость, показная роскошь",
+"Женщина с соколом в саду: достаток, заработанный своими руками, самодостаточность.",
+"Финансовая зависимость, внешний лоск.",
+"Самодостаточность в отношениях.",
+"Финансовая независимость.",
+"Наслаждайтесь заработанным."],
+["pentacles10","Десятка Пентаклей","богатство, семья, наследие, традиции","семейные споры, финансовые потери",
+"Три поколения у дома: прочное благополучие, наследство, семейные традиции.",
+"Споры о наследстве, финансовые неудачи.",
+"Прочный брак, семья.",
+"Семейный бизнес, долгосрочная стабильность.",
+"Стройте на века."],
+["pentacles11","Паж Пентаклей","учёба, усердие, новая возможность","лень, нереалистичные планы",
+"Юноша рассматривает монету: прилежный ученик, практичная идея, весть о деньгах.",
+"Отсутствие усердия, мечты без плана.",
+"Серьёзный подход к отношениям.",
+"Учёба, стажировка.",
+"Учитесь и пробуйте на практике."],
+["pentacles12","Рыцарь Пентаклей","надёжность, упорство, методичность","застой, скука, упрямство",
+"Рыцарь на неподвижном коне: медленно, но верно, честный труд и ответственность.",
+"Застой, лень, излишняя осторожность.",
+"Надёжный, но не страстный партнёр.",
+"Методичная работа, рутина.",
+"Медленно, но верно."],
+["pentacles13","Королева Пентаклей","забота, практичность, уют, достаток","самопожертвование, зависимость",
+"Королева в цветущем саду с монетой: заботливая, практичная, создаёт уют и достаток.",
+"Работа или семья поглощают целиком; забота о себе забыта.",
+"Заботливый партнёр, уютный дом.",
+"Практичный подход, домашний бизнес.",
+"Позаботьтесь о теле и доме."],
+["pentacles14","Король Пентаклей","богатство, успех, надёжность","жадность, упрямство, материализм",
+"Король на троне среди лоз и быков: процветание, деловая хватка, опора семьи.",
+"Жадность, деньги ради денег.",
+"Надёжный, обеспеченный партнёр.",
+"Успешный бизнес, руководство.",
+"Используйте ресурсы мудро."]
+);
+
+</script>
+<script src="deck.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- база ---------- */
+const CARDS=T.map(r=>({id:r[0],name:r[1],kU:r[2],kR:r[3],up:r[4],rev:r[5],love:r[6],work:r[7],adv:r[8]}));
+const BY=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const suitOf=id=>id[0]==="m"?"major":id.replace(/\d+/,"");
+const rankOf=id=>+id.match(/\d+/)[0];
+const EN_MAJ=["The Fool","The Magician","The High Priestess","The Empress","The Emperor","The Hierophant","The Lovers","The Chariot","Strength","The Hermit","Wheel of Fortune","Justice","The Hanged Man","Death","Temperance","The Devil","The Tower","The Star","The Moon","The Sun","Judgement","The World"];
+const EN_R=["","Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+const EN_S={wands:"Wands",cups:"Cups",swords:"Swords",pentacles:"Pentacles"};
+const enName=id=>suitOf(id)==="major"?EN_MAJ[rankOf(id)]:EN_R[rankOf(id)]+" of "+EN_S[suitOf(id)];
+const SUIT={wands:{n:"Жезлы",t:"дела, воля и энергия — огонь"},cups:{n:"Кубки",t:"чувства и отношения — вода"},swords:{n:"Мечи",t:"мысли, споры и решения — воздух"},pentacles:{n:"Пентакли",t:"деньги, тело и быт — земля"}};
+const img=id=>(window.DECK&&DECK[id])||"";
+// карты, которые сами по себе склоняют к «нет»
+const NEG=new Set(["m13","m15","m16","m18","swords02","swords03","swords05","swords07","swords08","swords09","swords10","cups04","cups05","cups08","pentacles04","pentacles05","wands05","wands07","wands09","wands10"]);
+const POS=new Set(["m01","m03","m06","m07","m10","m17","m19","m21","wands01","wands04","wands06","wands08","cups01","cups02","cups03","cups09","cups10","pentacles01","pentacles09","pentacles10","swords01","swords06"]);
+
+/* ---------- расклады: x — в ширинах карты, y — в высотах ---------- */
+const SPREADS=[
+ {id:"day",title:"Карта дня",d:"Одна карта: тема и подсказка на сегодня",key:0,
+  pos:[{n:"Карта дня",d:"главная тема дня",x:0,y:0}]},
+ {id:"yesno",title:"Да или нет",d:"Три карты голосуют за ответ",yesno:true,key:1,
+  pos:[{n:"Первый голос",d:"",x:0,y:0},{n:"Второй голос",d:"",x:1,y:0},{n:"Третий голос",d:"",x:2,y:0}]},
+ {id:"ppf",title:"Прошлое · Настоящее · Будущее",d:"Три карты: откуда, где вы и куда ведёт",key:1,
+  pos:[{n:"Прошлое",d:"что привело к ситуации",x:0,y:0},{n:"Настоящее",d:"что происходит сейчас",x:1,y:0},{n:"Будущее",d:"куда всё движется",x:2,y:0}]},
+ {id:"sao",title:"Ситуация · Действие · Итог",d:"Три карты для решения задачи",key:1,
+  pos:[{n:"Ситуация",d:"суть дела",x:0,y:0},{n:"Действие",d:"что стоит сделать",x:1,y:0},{n:"Итог",d:"к чему это приведёт",x:2,y:0}]},
+ {id:"love",title:"Отношения",d:"Пять карт: вы, другой человек и связь между вами",key:2,
+  pos:[{n:"Вы",d:"ваши чувства и роль",x:0,y:0},{n:"Связь",d:"что вас объединяет",x:1,y:0},{n:"Другой",d:"чувства и роль партнёра",x:2,y:0},{n:"Препятствие",d:"что мешает",x:.5,y:1},{n:"Перспектива",d:"куда идут отношения",x:1.5,y:1}]},
+ {id:"celtic",title:"Кельтский крест",d:"Десять карт: подробный разбор ситуации",key:0,keys:[0,9],
+  pos:[{n:"Суть",d:"ситуация сейчас",x:1,y:.5+1},{n:"Препятствие",d:"что пересекает путь",x:1,y:1.5,cross:true},{n:"Основа",d:"корни, глубокое прошлое",x:1,y:2.5},{n:"Прошлое",d:"что уходит",x:0,y:1.5},{n:"Цель",d:"лучшее, чего можно достичь",x:1,y:.5},{n:"Ближайшее",d:"что наступает",x:2,y:1.5},
+       {n:"Вы",d:"ваше отношение",x:3.05,y:3},{n:"Окружение",d:"люди и обстоятельства",x:3.05,y:2},{n:"Надежды и страхи",d:"чего вы ждёте и боитесь",x:3.05,y:1},{n:"Итог",d:"чем всё вероятнее закончится",x:3.05,y:0}],gapX:1.42}
+];
+SPREADS[5].pos[0].y=1.5;
+const SP=Object.fromEntries(SPREADS.map(s=>[s.id,s]));
+const ASP={general:"Общее",love:"Любовь",work:"Дело"};
+
+/* ---------- настройки и хранилище ---------- */
+const store={get(k,d){try{const v=localStorage.getItem("taro."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("taro."+k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({back:0,rev:true,shine:true,big:false,aspect:"general",mode:"auto"},store.get("settings",{}));
+const saveS=()=>store.set("settings",S);
+
+/* ---------- случайность ---------- */
+function rnd(n){const lim=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+function shuffled(){const a=CARDS.map(c=>c.id);for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.map(id=>({id,rev:S.rev?rnd(2)===1:false}))}
+
+/* ---------- рубашки (SVG, симметричны при повороте на 180°) ---------- */
+function backSVG(k){
+  const W=200,H=345,cx=100,cy=172.5;
+  const bgs=[["#0f1838","#070b1c"],["#14110b","#050403"],["#4a1019","#1c0508"]];
+  const g=`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a561c"/><stop offset=".25" stop-color="#f1d98c"/><stop offset=".5" stop-color="#b8862f"/><stop offset=".7" stop-color="#f7e6a8"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+  <radialGradient id="b" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="${bgs[k][0]}"/><stop offset="1" stop-color="${bgs[k][1]}"/></radialGradient></defs>`;
+  let s=`<rect width="${W}" height="${H}" fill="url(#b)"/>`;
+  s+=`<rect x="7" y="7" width="186" height="331" rx="10" fill="none" stroke="url(#g)" stroke-width="2.2"/><rect x="12" y="12" width="176" height="321" rx="7" fill="none" stroke="url(#g)" stroke-width=".8"/>`;
+  const corner=`<path d="M12 30 Q12 12 30 12" fill="none" stroke="url(#g)" stroke-width="1.4"/><path d="M22 22l4-4 4 4-4 4z" fill="url(#g)"/>`;
+  s+=`<g>${corner}</g><g transform="rotate(180 ${cx} ${cy})">${corner}</g><g transform="matrix(-1 0 0 1 ${W} 0)">${corner}</g><g transform="matrix(1 0 0 -1 0 ${H})">${corner}</g>`;
+  let half="";
+  if(k===0){ // Солнце и Луна
+    let rays="";for(let i=0;i<32;i++){const a=i*Math.PI/16,r1=31,r2=i%2?40:48;rays+=`<line x1="${cx+r1*Math.cos(a)}" y1="${cy+r1*Math.sin(a)}" x2="${cx+r2*Math.cos(a)}" y2="${cy+r2*Math.sin(a)}" stroke="url(#g)" stroke-width="${i%2?1:1.8}"/>`}
+    s+=rays+`<circle cx="${cx}" cy="${cy}" r="26" fill="url(#g)"/><circle cx="${cx}" cy="${cy}" r="20" fill="none" stroke="#5a3d12" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="56" fill="none" stroke="url(#g)" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="60" fill="none" stroke="url(#g)" stroke-width=".4" stroke-dasharray="2 3"/>`;
+    half=`<path d="M86 62 a17 17 0 1 0 28 0 a13 13 0 1 1 -28 0z" fill="url(#g)"/>
+      <line x1="${cx}" y1="92" x2="${cx}" y2="108" stroke="url(#g)" stroke-width=".8"/><circle cx="${cx}" cy="34" r="1.6" fill="url(#g)"/>`;
+    [[40,50],[160,58],[52,95],[148,100],[30,140],[170,135],[70,30],[132,32]].forEach(([x,y],i)=>half+=star(x,y,i%3?1.6:2.6));
+  }else if(k===1){ // Сакральная геометрия
+    let fl=`<circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="url(#g)" stroke-width="1"/>`;
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;fl+=`<circle cx="${cx+22*Math.cos(a)}" cy="${cy+22*Math.sin(a)}" r="22" fill="none" stroke="url(#g)" stroke-width="1"/>`}
+    const sq=r=>`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" fill="none" stroke="url(#g)" stroke-width="1.2"/>`;
+    s+=fl+`<circle cx="${cx}" cy="${cy}" r="46" fill="none" stroke="url(#g)" stroke-width="1.6"/><circle cx="${cx}" cy="${cy}" r="50" fill="none" stroke="url(#g)" stroke-width=".6"/>`+
+      `<g>${sq(52)}</g><g transform="rotate(45 ${cx} ${cy})">${sq(52)}</g><circle cx="${cx}" cy="${cy}" r="74" fill="none" stroke="url(#g)" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="4" fill="url(#g)"/>`;
+    half=`<line x1="${cx}" y1="24" x2="${cx}" y2="98" stroke="url(#g)" stroke-width=".8"/><circle cx="${cx}" cy="40" r="9" fill="none" stroke="url(#g)" stroke-width="1.2"/><circle cx="${cx}" cy="40" r="3" fill="url(#g)"/>
+      <path d="M${cx} 56 l7 12 -7 12 -7 -12z" fill="none" stroke="url(#g)" stroke-width="1"/><path d="M30 60 l10 -10 M170 60 l-10 -10 M30 60 l10 10 M170 60 l-10 10" stroke="url(#g)" stroke-width=".8"/>
+      <circle cx="30" cy="60" r="2.4" fill="url(#g)"/><circle cx="170" cy="60" r="2.4" fill="url(#g)"/>`;
+  }else{ // Звёздное небо
+    let r=7;const R=()=>(r=(r*9301+49297)%233280)/233280;
+    for(let i=0;i<34;i++){const x=20+R()*160,y=20+R()*130;half+=star(x,y,R()<.2?2.4:R()<.5?1.4:.8)}
+    half+=`<polyline points="40,40 62,58 80,48 104,66 128,52" fill="none" stroke="url(#g)" stroke-width=".5" opacity=".8"/><polyline points="140,100 158,118 150,140" fill="none" stroke="url(#g)" stroke-width=".5" opacity=".8"/>`;
+    const pt=[];for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,rr=i%2?9:(i%4?26:40);pt.push((cx+rr*Math.cos(a)).toFixed(2)+","+(cy+rr*Math.sin(a)).toFixed(2))}
+    s+=`<circle cx="${cx}" cy="${cy}" r="30" fill="none" stroke="url(#g)" stroke-width=".7"/><circle cx="${cx}" cy="${cy}" r="47" fill="none" stroke="url(#g)" stroke-width=".4" stroke-dasharray="1 3"/><polygon points="${pt.join(" ")}" fill="url(#g)"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="#2a1408"/>`;
+  }
+  s+=`<g>${half}</g><g transform="rotate(180 ${cx} ${cy})">${half}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}${s}</svg>`;
+  function star(x,y,r){return `<path d="M${x} ${y-r*2.2}L${x+r*.5} ${y-r*.5}L${x+r*2.2} ${y}L${x+r*.5} ${y+r*.5}L${x} ${y+r*2.2}L${x-r*.5} ${y+r*.5}L${x-r*2.2} ${y}L${x-r*.5} ${y-r*.5}z" fill="url(#g)"/>`}
+}
+const backURL=k=>`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(backSVG(k))}")`;
+const BACK_NAMES=["Солнце и Луна","Сакральная геометрия","Звёздное небо"];
+
+/* ---------- элементы карты ---------- */
+const frontHTML=(c,cls="")=>`<div class="face front sheen ${c.rev?"rev":""} ${cls}"><img src="${img(c.id)}" alt="${esc(BY[c.id].name)}${c.rev?", перевёрнутая":""}" draggable="false"></div>`;
+const cardHTML=(c,open)=>`<div class="card ${open?"open":""}"><div class="inner"><div class="face back"></div>${c?frontHTML(c):`<div class="face front"></div>`}</div></div>`;
+
+/* ---------- навигация ---------- */
+function show(v){$$(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===(v==="spread"?"home":v)));window.scrollTo(0,0);
+  if(v==="journal")renderJournal(); if(v==="lib")renderLib(); if(v==="set")renderSettings(); if(v==="home")renderDay();}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1800)}
+function applyLook(){document.documentElement.style.setProperty("--back",backURL(S.back));document.documentElement.classList.toggle("big",S.big);document.body.classList.toggle("noshine",!S.shine)}
+
+/* ---------- главная ---------- */
+function chips(sel,attr,key){$$(sel+" .chip").forEach(b=>{b.classList.toggle("on",b.dataset[attr]===S[key]);b.setAttribute("aria-checked",b.dataset[attr]===S[key]);b.onclick=()=>{S[key]=b.dataset[attr];saveS();chips(sel,attr,key)}})}
+function renderHome(){
+  chips("#aspect","a","aspect");chips("#mode","m","mode");
+  $("#spreads").innerHTML=SPREADS.filter(s=>s.id!=="day").map(s=>`<button class="sp" data-s="${s.id}"><span class="n">${s.pos.length}</span><span><b>${s.title}</b><span>${s.d}</span></span></button>`).join("");
+  $("#spreads").onclick=e=>{const b=e.target.closest(".sp");if(b)startSpread(b.dataset.s)};
+  renderDay();
+}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function renderDay(){
+  const d=store.get("day",null),has=d&&d.d===today();
+  const c=has?{id:d.id,rev:d.rev}:null;
+  $("#dayPanel").innerHTML=`<div class="day"><div class="dc" id="dc" role="button" aria-label="${has?"Открыть карту дня":"Вытянуть карту дня"}">${cardHTML(c,has)}</div>
+   <div class="dt">${has?`<div class="small muted">Карта дня</div><b>${BY[c.id].name}${c.rev?' <small class="small" style="color:var(--red)">перевёрнутая</small>':""}</b><div class="small">${esc((c.rev?BY[c.id].kR:BY[c.id].kU))}</div><div class="adv small" style="margin-top:4px">${esc(BY[c.id].adv)}</div>`
+   :`<div class="small muted">Карта дня</div><b>Что принесёт сегодня?</b><div class="small muted">Коснитесь рубашки, чтобы открыть</div>`}</div></div>`;
+  $("#dc").onclick=()=>{
+    if(has){openCard(c);return}
+    const nc=shuffled()[0];store.set("day",{d:today(),id:nc.id,rev:nc.rev});
+    const card=$("#dc .card");card.querySelector(".face.front").outerHTML=frontHTML(nc);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add("open")));
+    setTimeout(()=>{renderDay();saveReading({sp:"day",q:"",a:S.aspect,cards:[nc],t:Date.now()})},800);
+  };
+}
+
+/* ---------- расклад ---------- */
+let cur=null; // {sp,q,a,cards,t,deck,picked}
+function startSpread(id){
+  const sp=SP[id];
+  cur={sp:id,q:$("#q").value.trim(),a:S.aspect,cards:[],t:Date.now(),deck:shuffled(),saved:false};
+  $("#spTitle").textContent=sp.title;$("#spQ").textContent=cur.q?"«"+cur.q+"»":"";$("#reading").innerHTML="";
+  show("spread");
+  $("#stage").innerHTML=`<div class="shuffle">${"<div class='s'><div class='card'><div class='inner'><div class='face back'></div></div></div></div>".repeat(5)}</div><div class="hint">Тасую колоду…</div>`;
+  setTimeout(()=>S.mode==="pick"?pickStage():autoStage(),1300);
+}
+function boardHTML(sp,filled,open){
+  const W=Math.min($("#v-spread").clientWidth||340,560);
+  const xs=sp.pos.map(p=>p.x),ys=sp.pos.map(p=>p.y),cols=Math.max(...xs)+1,rows=Math.max(...ys)+1;
+  const gapX=sp.gapX||1.18,gapY=1.16;
+  let w=Math.min(W/((cols-1)*gapX+1)-2,sp.pos.length===1?150:118);
+  const h=w/.58,lblPad=sp.id==="celtic"?16:30;
+  const bw=(cols-1)*gapX*w+w,bh=(rows-1)*gapY*h+h+lblPad;
+  return `<div class="board b-${sp.id}" style="width:${bw}px;height:${bh}px">`+sp.pos.map((p,i)=>{
+    const c=filled[i];
+    return `<div class="slot ${p.cross?"cross":""} ${c?"":"empty"}" data-i="${i}" style="left:${p.x*gapX*w}px;top:${p.y*gapY*h}px;width:${w}px;height:${h}px">${c?cardHTML(c,open&&open[i]):""}<span class="pn">${i+1}</span>${sp.pos.length>1?`<span class="lbl">${p.n}</span>`:""}</div>`}).join("")+`</div>`;
+}
+function autoStage(){
+  const sp=SP[cur.sp];cur.cards=cur.deck.slice(0,sp.pos.length);
+  const open=sp.pos.map(()=>false);
+  $("#stage").innerHTML=boardHTML(sp,cur.cards,open)+`<div class="hint" id="hint">Касайтесь карт, чтобы открыть</div><div class="btns" style="justify-content:center"><button class="btn main" id="openAll">Открыть все</button></div>`;
+  $$("#stage .slot").forEach((el,i)=>{el.classList.add("hide");setTimeout(()=>el.classList.remove("hide"),120*i)});
+  const flip=i=>{if(open[i])return;open[i]=true;$(`#stage .slot[data-i="${i}"] .card`).classList.add("open");if(open.every(Boolean))finish()};
+  $("#stage .board").onclick=e=>{const s=e.target.closest(".slot");if(!s)return;const i=+s.dataset.i;open[i]?openCard(cur.cards[i]):flip(i)};
+  $("#openAll").onclick=()=>sp.pos.forEach((_,i)=>setTimeout(()=>flip(i),i*180));
+}
+function pickStage(){
+  const sp=SP[cur.sp];cur.cards=[];
+  const draw=()=>{
+    $("#stage").innerHTML=boardHTML(sp,cur.cards,cur.cards.map(()=>true))+(cur.cards.length<sp.pos.length?
+      `<div class="hint">Выберите карту ${cur.cards.length+1} из ${sp.pos.length}: «${sp.pos[cur.cards.length].n}»</div><div class="fanwrap"><div class="fan">${cur.deck.map((c,i)=>`<button class="fc ${c.used?"used":""}" data-k="${i}" aria-label="Карта ${i+1}"><span class="face back"></span></button>`).join("")}</div></div>`:"");
+    const fw=$(".fanwrap");if(fw)fw.scrollLeft=cur.fanScroll||((fw.scrollWidth-fw.clientWidth)/2);
+    $("#stage .board").onclick=e=>{const s=e.target.closest(".slot");if(s&&cur.cards[+s.dataset.i])openCard(cur.cards[+s.dataset.i])};
+    const fan=$(".fan");if(fan)fan.onclick=e=>{const b=e.target.closest(".fc");if(!b||b.classList.contains("used"))return;
+      cur.fanScroll=fw.scrollLeft;const c=cur.deck[+b.dataset.k];c.used=true;cur.cards.push({id:c.id,rev:c.rev});
+      draw();const i=cur.cards.length-1;const el=$(`#stage .slot[data-i="${i}"] .card`);el.classList.remove("open");
+      requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));
+      if(cur.cards.length===sp.pos.length)setTimeout(finish,700)};
+  };
+  draw();
+}
+function finish(){
+  if(cur.saved)return;cur.saved=true;
+  const r={sp:cur.sp,q:cur.q,a:cur.a,cards:cur.cards.map(c=>({id:c.id,rev:c.rev})),t:cur.t};
+  saveReading(r);$("#hint")&&($("#hint").textContent="Коснитесь карты, чтобы рассмотреть");$("#openAll")&&$("#openAll").remove();
+  $("#reading").innerHTML=readingHTML(r,true);bindReading(r,$("#reading"));
+  setTimeout(()=>$("#reading").scrollIntoView({behavior:"smooth",block:"start"}),400);
+}
+
+/* ---------- толкование ---------- */
+function yesNo(cards){
+  let s=0;cards.forEach(c=>{let v=c.rev?-1:1;if(NEG.has(c.id))v-=1;if(POS.has(c.id))v+=1;if(suitOf(c.id)==="major")v*=1.5;s+=v});
+  return s>=1.5?["Да","Карты говорят «да»."]:s>0?["Скорее да","Перевес на стороне «да», но не без оговорок."]:s>-1.5?["Скорее нет","Перевес на стороне «нет» — или время ещё не пришло."]:["Нет","Карты говорят «нет»."];
+}
+function synth(r){
+  const sp=SP[r.sp],cs=r.cards,n=cs.length,out=[];
+  if(n<3)return out;
+  const maj=cs.filter(c=>suitOf(c.id)==="major").length,rv=cs.filter(c=>c.rev).length;
+  if(maj>=Math.ceil(n/2))out.push(`Старших арканов ${maj} из ${n}: ситуация важная, в ней действуют силы больше, чем ваши желания. Это поворот судьбы, а не мелочь.`);
+  else if(maj===0)out.push("Старших арканов нет: это вопрос повседневной жизни, и многое в ваших руках.");
+  const cnt={};cs.forEach(c=>{const s=suitOf(c.id);if(s!=="major")cnt[s]=(cnt[s]||0)+1});
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  if(top.length&&top[0][1]>=2&&(!top[1]||top[0][1]>top[1][1]))out.push(`Больше всего карт масти ${SUIT[top[0][0]].n}: главное здесь — ${SUIT[top[0][0]].t}.`);
+  if(n>=5){const miss=Object.keys(SUIT).filter(s=>!cnt[s]);if(miss.length===1)out.push(`Нет ни одной карты масти ${SUIT[miss[0]].n}: тема «${SUIT[miss[0]].t.split(" — ")[0]}» сейчас в тени.`)}
+  if(rv>=Math.ceil(n/2)&&rv>1)out.push(`Перевёрнутых карт ${rv} из ${n}: много задержек и внутренних препятствий. Часть ответа — в том, что мешает изнутри.`);
+  const courts=cs.filter(c=>suitOf(c.id)!=="major"&&rankOf(c.id)>10).length;
+  if(courts>=2)out.push(`Придворных карт ${courts}: в деле участвуют разные люди — или разные стороны вашего характера.`);
+  const rk={};cs.forEach(c=>{if(suitOf(c.id)!=="major"){const k=rankOf(c.id);rk[k]=(rk[k]||0)+1}});
+  const RN={1:"тузы — новые начала",5:"пятёрки — испытания и перемены",10:"десятки — завершение циклов",11:"пажи — вести и учёба",12:"рыцари — движение и быстрые события",13:"королевы — забота и чувства",14:"короли — власть и ответственность"};
+  Object.entries(rk).forEach(([k,v])=>{if(v>=2&&RN[k])out.push(`Сразу ${v} ${RN[k]}.`)});
+  const has=id=>cs.some(c=>c.id===id);
+  const PAIRS=[["m16","m17","Башня и Звезда рядом: после крушения обязательно придёт надежда."],["m13","m19","Смерть и Солнце: конец старого откроет дорогу радости."],["m06","cups02","Влюблённые и Двойка Кубков: сильный знак взаимной любви."],["m15","m06","Дьявол и Влюблённые: страсть и выбор переплетены — проверьте, где любовь, а где зависимость."],["m10","m21","Колесо и Мир: большой цикл завершается удачно."],["m18","m02","Луна и Жрица: доверяйте интуиции, но не решайте в тумане."],["swords03","cups02","Тройка Мечей и Двойка Кубков: боль в отношениях можно исцелить разговором."],["pentacles10","cups10","Две десятки — Кубков и Пентаклей: полное благополучие в доме и семье."]];
+  PAIRS.forEach(([a,b,t])=>{if(has(a)&&has(b))out.push(t)});
+  return out;
+}
+function keyCards(r){const sp=SP[r.sp];if(sp.keys)return sp.keys;if(sp.yesno)return[];const mi=r.cards.findIndex(c=>suitOf(c.id)==="major");return[(mi>=0&&r.cards.length>1)?mi:sp.key]}
+function readingHTML(r,live){
+  const sp=SP[r.sp];let h=`<div class="panel">`;
+  if(sp.yesno){const[v,t]=yesNo(r.cards);h+=`<div class="verdict goldtext">${v}</div><p class="muted" style="text-align:center;margin-top:0">${t} Ниже — почему.</p>`}
+  else if(r.cards.length>1){
+    const ks=keyCards(r);
+    h+=`<div class="key"><b>Что читать главным</b><div class="small" style="margin-top:4px">`+ks.map(i=>`<b style="font-size:.95rem">${i+1}. ${sp.pos[i].n}:</b> ${BY[r.cards[i].id].name}${r.cards[i].rev?" (перевёрнутая)":""} — ${esc(r.cards[i].rev?BY[r.cards[i].id].kR:BY[r.cards[i].id].kU)}.`).join("<br>")+
+      `</div><div class="small muted" style="margin-top:6px">${sp.keys?"В Кельтском кресте главные — суть ситуации и итог.":suitOf(r.cards[ks[0]].id)==="major"?"Старший аркан задаёт тон всему раскладу.":"Центральная позиция связывает остальные."}</div>`;
+    const sy=synth(r);if(sy.length)h+=`<ul class="syn small">${sy.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+    h+=`</div>`;
+  }
+  h+=r.cards.map((c,i)=>{const k=BY[c.id],p=sp.pos[i];
+    return `<div class="pos"><div class="th" data-i="${i}">${frontHTML(c)}</div><div style="flex:1;min-width:0">
+      <div class="pt">${sp.pos.length>1?`${i+1}. ${p.n}${p.d?" · "+p.d:""}`:p.d}</div>
+      <h3>${k.name}${c.rev?"<small>перевёрнутая</small>":""}</h3><div class="kw">${esc(c.rev?k.kR:k.kU)}</div>
+      <p>${esc(c.rev?k.rev:k.up)}</p>${r.a!=="general"?`<p><b class="muted">${ASP[r.a]}:</b> ${esc(r.a==="love"?k.love:k.work)}</p>`:""}<p class="adv">Совет: ${esc(k.adv)}</p></div></div>`}).join("");
+  h+=`</div><div class="panel"><label class="q">Заметка к раскладу<textarea class="note" rows="3" placeholder="Что откликнулось? Что произошло потом?">${esc(r.note||"")}</textarea></label>
+   <div class="btns"><button class="btn copy">Копировать</button>${live?`<button class="btn main again">Новый расклад</button>`:`<button class="btn del">Удалить</button>`}</div></div>`;
+  return h;
+}
+function bindReading(r,root){
+  const q=s=>root.querySelector(s);
+  root.querySelectorAll(".th").forEach(e=>e.onclick=()=>openCard(r.cards[+e.dataset.i]));
+  const note=q(".note");let tm;note.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{r.note=note.value;updateReading(r)},400)};
+  q(".copy").onclick=()=>copyText(readingText(r));
+  const ag=q(".again");if(ag)ag.onclick=()=>{$("#q").value="";show("home")};
+}
+function readingText(r){
+  const sp=SP[r.sp];let t=`${sp.title} — ${new Date(r.t).toLocaleString("ru-RU",{dateStyle:"long",timeStyle:"short"})}\n`;
+  if(r.q)t+=`Вопрос: ${r.q}\n`;if(sp.yesno)t+=`Ответ: ${yesNo(r.cards)[0]}\n`;t+="\n";
+  r.cards.forEach((c,i)=>{const k=BY[c.id];t+=`${i+1}. ${sp.pos[i].n}: ${k.name}${c.rev?" (перевёрнутая)":""} — ${c.rev?k.kR:k.kU}\n`});
+  if(r.note)t+=`\nЗаметка: ${r.note}\n`;return t+"\n— Золотое Таро";
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast("Скопировано")}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Скопировано")}catch(_){}a.remove()}}
+
+/* ---------- журнал ---------- */
+const J=()=>store.get("journal",[]);
+function saveReading(r){const j=J();j.unshift(r);store.set("journal",j.slice(0,2000))}
+function updateReading(r){const j=J(),i=j.findIndex(x=>x.t===r.t&&x.sp===r.sp);if(i>=0){j[i]=r;store.set("journal",j)}}
+function renderJournal(){
+  const j=J();
+  $("#jlist").innerHTML=j.length?j.map((r,i)=>`<button class="jr" data-i="${i}"><div class="d">${new Date(r.t).toLocaleString("ru-RU",{dateStyle:"medium",timeStyle:"short"})} · ${SP[r.sp].title}</div>${r.q?`<b>«${esc(r.q)}»</b>`:""}<div class="c">${r.cards.map(c=>BY[c.id].name+(c.rev?" ↓":"")).join(" · ")}</div>${r.note?`<div class="small muted">✎ ${esc(r.note.slice(0,80))}</div>`:""}</button>`).join("")
+   :`<div class="panel muted" style="text-align:center">Пока пусто. Каждый расклад сохраняется сюда сам.</div>`;
+  $("#jlist").onclick=e=>{const b=e.target.closest(".jr");if(!b)return;const r=J()[+b.dataset.i];
+    $("#mbody").innerHTML=`<div class="mtext"><h2 class="goldtext">${SP[r.sp].title}</h2><div class="en">${new Date(r.t).toLocaleString("ru-RU",{dateStyle:"long",timeStyle:"short"})}</div>${r.q?`<div class="qshow">«${esc(r.q)}»</div>`:""}<div id="reading2">${readingHTML(r,false)}</div></div>`;
+    openModal();bindReading(r,$("#reading2"));
+    $("#reading2 .del").onclick=()=>{if(confirm("Удалить этот расклад из журнала?")){store.set("journal",J().filter(x=>!(x.t===r.t&&x.sp===r.sp)));closeModal();renderJournal()}}};
+}
+$("#exp").onclick=()=>{const b=new Blob([JSON.stringify({app:"zolotoe-taro",v:1,journal:J()},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`taro-zhurnal-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$("#impBtn").onclick=()=>$("#imp").click();
+$("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const inc=(d.journal||[]).filter(r=>r&&SP[r.sp]&&Array.isArray(r.cards)&&r.cards.every(c=>BY[c.id]));
+  const j=J(),seen=new Set(j.map(r=>r.sp+r.t));let n=0;inc.forEach(r=>{if(!seen.has(r.sp+r.t)){j.push({sp:r.sp,q:String(r.q||"").slice(0,300),a:ASP[r.a]?r.a:"general",cards:r.cards.map(c=>({id:c.id,rev:!!c.rev})),t:+r.t,note:String(r.note||"").slice(0,5000)});n++}});
+  j.sort((a,b)=>b.t-a.t);store.set("journal",j);renderJournal();toast(`Добавлено раскладов: ${n}`)}catch(err){toast("Не удалось прочитать файл")}e.target.value=""};
+
+/* ---------- колода ---------- */
+let libSuit="";
+function renderLib(){
+  const q=$("#search").value.trim().toLowerCase();
+  const list=CARDS.filter(c=>(!libSuit||suitOf(c.id)===libSuit)&&(!q||(c.name+" "+c.kU+" "+c.kR+" "+enName(c.id)).toLowerCase().includes(q)));
+  $("#grid").innerHTML=list.map(c=>`<button class="gi" data-id="${c.id}">${frontHTML({id:c.id,rev:false})}${c.name}</button>`).join("")||`<div class="muted">Ничего не найдено</div>`;
+}
+$("#grid").onclick=e=>{const b=e.target.closest(".gi");if(b)openCard({id:b.dataset.id,rev:false},true)};
+$("#search").oninput=renderLib;
+$("#suitf").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;libSuit=b.dataset.s;$$("#suitf .chip").forEach(x=>x.classList.toggle("on",x===b));renderLib()};
+
+/* ---------- окно карты с блеском ---------- */
+function openCard(c,full){
+  const k=BY[c.id];
+  $("#mbody").innerHTML=`<div class="bigcard ${c.rev?"rev":""}" id="big"><div class="face front"><img src="${img(c.id)}" alt="${esc(k.name)}"></div><div class="foil"></div></div>
+  <div class="mtext"><h2 class="goldtext">${k.name}</h2><div class="en">${enName(c.id)}${c.rev?" · перевёрнутая":""}</div>
+   <h3>Прямое положение</h3><div class="kw">${esc(k.kU)}</div><p>${esc(k.up)}</p>
+   <h3>Перевёрнутое положение</h3><div class="kw">${esc(k.kR)}</div><p>${esc(k.rev)}</p>
+   <h3>Любовь</h3><p>${esc(k.love)}</p><h3>Дело и деньги</h3><p>${esc(k.work)}</p><h3>Совет</h3><p class="adv">${esc(k.adv)}</p></div>`;
+  openModal();bindFoil($("#big"));
+}
+function bindFoil(el){
+  const set=(x,y)=>{x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));el.style.setProperty("--mx",x*100+"%");el.style.setProperty("--my",y*100+"%");el.style.setProperty("--px",(20+x*60)+"%");
+    el.style.setProperty("--ry",((x-.5)*16)+"deg");el.style.setProperty("--rx",((.5-y)*16)+"deg")};
+  el.onpointermove=e=>{const r=el.getBoundingClientRect();set((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)};
+  el.onpointerleave=()=>set(.5,.3);
+  if(!S.shine)return;
+  const on=()=>{window.ondeviceorientation=e=>{if(e.gamma==null)return;set(.5+e.gamma/50,.5+(e.beta-45)/50)}};
+  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+    el.onclick=()=>DeviceOrientationEvent.requestPermission().then(p=>{if(p==="granted")on()}).catch(()=>{});
+  }else on();
+}
+function openModal(){$("#modal").classList.add("show");$("#modal").scrollTop=0;document.body.style.overflow="hidden";history.pushState({m:1},"")}
+function closeModal(fromPop){if(!$("#modal").classList.contains("show"))return;$("#modal").classList.remove("show");document.body.style.overflow="";window.ondeviceorientation=null;if(!fromPop&&history.state&&history.state.m)history.back()}
+$("#mx").onclick=()=>closeModal();
+window.addEventListener("popstate",()=>closeModal(true));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+/* ---------- настройки ---------- */
+function renderSettings(){
+  $("#backs").innerHTML=BACK_NAMES.map((n,i)=>`<button class="bk ${S.back===i?"on":""}" data-b="${i}"><i style='background-image:${backURL(i)}'></i>${n}</button>`).join("");
+  $("#backs").onclick=e=>{const b=e.target.closest(".bk");if(!b)return;S.back=+b.dataset.b;saveS();applyLook();renderSettings()};
+  [["#sRev","rev"],["#sShine","shine"],["#sBig","big"]].forEach(([s,k])=>{const b=$(s);b.classList.toggle("on",S[k]);b.setAttribute("aria-pressed",S[k]);b.onclick=()=>{S[k]=!S[k];saveS();applyLook();renderSettings()}});
+}
+$("#backHome").onclick=()=>show("home");
+
+/* ---------- старт ---------- */
+applyLook();renderHome();
+if(!window.DECK)document.querySelector("#dayPanel").insertAdjacentHTML("afterbegin",`<p class="small" style="color:var(--red)">Не загрузились картинки колоды. Откройте приложение с интернетом хотя бы один раз.</p>`);
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
