@@ -1,5 +1,5 @@
 // Офлайн-режим: приложение и колода кешируются при первом открытии.
-const CACHE = 'zolotoe-taro-202612030924';
+const CACHE = 'zolotoe-taro-202612032322';
 const FILES = ['./', './index.html', './deck.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

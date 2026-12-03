@@ -159,12 +159,48 @@ ul.syn li{margin:4px 0}
 .sw.on::after{left:23px;background:#1a1206}
 /* нижняя навигация */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:rgba(14,11,7,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-nav.tabs button{flex:1;border:0;background:none;padding:8px 0 7px;color:var(--muted);font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 0 7px;color:var(--muted);font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}
 nav.tabs button.on{color:var(--gold2)}
 .view{display:none}.view.on{display:block}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--goldgrad);color:#1a1206;padding:9px 16px;border-radius:999px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
+/* обучение */
+.prog{height:10px;border-radius:5px;background:#0b0905;border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--goldgrad)}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.modes .btn{flex-direction:column;padding:12px 6px;font-size:.85rem;white-space:normal;text-align:center;line-height:1.2}
+.modes .btn b{font-family:var(--serif);font-weight:normal;font-size:1.25rem;color:var(--gold2)}
+.ls{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.ls .n{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold3);color:var(--gold2);font-family:var(--serif)}
+.ls.done .n{background:var(--goldgrad);color:#1a1206;border-color:var(--gold)}
+.ls b{display:block;font-family:var(--serif);font-weight:normal;color:var(--gold2)}
+.ls span{font-size:.82rem;color:var(--muted)}
+.lesson p{margin:8px 0}
+.exs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.exs .th{width:70px;height:120px;cursor:zoom-in}.exs .th .face{position:relative;display:block;width:100%;height:100%;transform:none}
+.qcard{width:min(48vw,190px);aspect-ratio:.58;margin:6px auto 12px;position:relative}
+.qcard .face,#qfb .face{transform:none}
+.qkw{text-align:center;font-family:var(--serif);font-size:1.25rem;color:var(--gold2);margin:24px 8px 18px}
+.opts{display:grid;gap:8px;max-width:440px;margin:0 auto}
+.opt{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:10px;padding:12px;text-align:center;font-size:1rem}
+.opt.ok{border-color:#7fae5a;background:rgba(127,174,90,.18);color:#d6f0bf}
+.opt.bad{border-color:var(--red);background:rgba(196,106,74,.18)}
+.qhead{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;max-width:440px;margin:44px auto 0}
+.fl{width:min(56vw,220px);height:calc(min(56vw,220px)/.58);margin:16px auto;cursor:pointer}
+/* статистика */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:10px}
+.stats div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:8px 4px}
+.stats b{display:block;font-family:var(--serif);font-weight:normal;font-size:1.4rem;color:var(--gold2)}
+.stats span{font-size:.72rem;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:8px;font-size:.82rem;margin:5px 0}
+.bar span{flex:0 0 78px;color:var(--muted)}
+.bar i{flex:1;height:8px;border-radius:4px;background:#0b0905;overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--goldgrad)}
+.bar em{flex:0 0 34px;text-align:right;font-style:normal;color:var(--gold2)}
+.tops{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.tops .t{flex:0 0 58px;text-align:center;font-size:.68rem;color:var(--muted);border:0;background:none;padding:0}
+.tops .t .face{position:relative;display:block;width:58px;height:100px;transform:none;margin-bottom:3px}
 @media (prefers-reduced-motion:reduce){.sheen::after{animation:none}.card .inner{transition:none}.shuffle .s{animation:none!important}}
 </style>
 </head>
@@ -215,9 +251,24 @@ nav.tabs button.on{color:var(--gold2)}
     <div id="reading"></div>
   </section>
 
+  <!-- ОБУЧЕНИЕ -->
+  <section id="v-learn" class="view">
+    <header class="top"><h1 class="goldtext" style="font-size:1.6rem">Обучение</h1><div class="sub">выучите 78 карт и научитесь читать расклады</div></header>
+    <div class="panel" id="learnProg"></div>
+    <div class="panel"><h2>Тренировка</h2>
+      <div class="modes">
+        <button class="btn" data-q="name"><b>Узнай</b>карту по рисунку</button>
+        <button class="btn" data-q="mean"><b>Смысл</b>карта по ключевым словам</button>
+        <button class="btn" data-q="flash"><b>Карточки</b>повторение</button>
+      </div>
+    </div>
+    <div class="panel"><h2>Уроки</h2><div id="lessons"></div></div>
+  </section>
+
   <!-- ЖУРНАЛ -->
   <section id="v-journal" class="view">
     <header class="top"><h1 class="goldtext" style="font-size:1.6rem">Журнал</h1><div class="sub">хранится только на этом устройстве</div></header>
+    <div id="jstats"></div>
     <div id="jlist"></div>
     <div class="panel">
       <h2>Резервная копия</h2>
@@ -248,6 +299,7 @@ nav.tabs button.on{color:var(--gold2)}
       <div class="set"><div>Перевёрнутые карты<div class="small muted">Карта может выпасть вверх ногами — у неё своё значение</div></div><button class="sw" id="sRev" aria-label="Перевёрнутые карты"></button></div>
       <div class="set"><div>Блеск золота<div class="small muted">Отблеск при наклоне телефона</div></div><button class="sw" id="sShine" aria-label="Блеск золота"></button></div>
       <div class="set"><div>Крупный текст</div><button class="sw" id="sBig" aria-label="Крупный текст"></button></div>
+      <div class="set" id="remRow" hidden><div>Напоминание о карте дня<div class="small muted">Каждый день в <input type="time" id="remTime" value="09:00" style="background:#0b0905;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 4px"></div></div><button class="sw" id="sRem" aria-label="Напоминание"></button></div>
     </div>
     <div class="panel small">
       <h2>О приложении</h2>
@@ -262,6 +314,7 @@ nav.tabs button.on{color:var(--gold2)}
 
 <nav class="tabs" id="tabs">
   <button data-v="home" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="16" rx="1.5" transform="rotate(-8 9 11)"/><rect x="10" y="5" width="10" height="16" rx="1.5" transform="rotate(8 15 13)"/></svg>Расклад</button>
+  <button data-v="learn"><svg viewBox="0 0 24 24"><path d="M2 8l10-4 10 4-10 4z"/><path d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 8v6"/></svg>Учиться</button>
   <button data-v="journal"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Журнал</button>
   <button data-v="lib"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Колода</button>
   <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Настройки</button>
@@ -756,6 +809,52 @@ T.push(
 "Используйте ресурсы мудро."]
 );
 
+// Уроки: заголовок, краткое описание, текст (HTML), карты-примеры
+const LESSONS=[
+{t:"Как устроена колода",s:"78 карт: 22 Старших и 56 Младших",ex:["m00","wands01","cups11","swords14"],h:`
+<p>В колоде таро 78 карт, и они делятся на две части.</p>
+<p><b>Старшие арканы — 22 карты</b>, от Шута (0) до Мира (XXI). Это большие темы жизни: любовь и выбор, власть, потеря, надежда, судьба. Когда в раскладе много Старших арканов, ситуация важная и меняет жизнь.</p>
+<p><b>Младшие арканы — 56 карт</b>, четыре масти по 14 карт: туз, карты от двойки до десятки и четыре придворные — паж, рыцарь, королева, король. Это повседневность: работа, разговоры, деньги, настроение.</p>
+<p>Удобно думать так: Старшие — <i>что происходит</i>, Младшие — <i>как это проявляется в обычной жизни</i>.</p>`},
+{t:"Четыре масти",s:"Огонь, вода, воздух, земля",ex:["wands01","cups01","swords01","pentacles01"],h:`
+<p>Каждая масть связана со стихией и своей сферой жизни.</p>
+<p><b>Жезлы — огонь.</b> Воля, энергия, дела, творчество, желание двигаться. Вопросы «что я хочу делать?».</p>
+<p><b>Кубки — вода.</b> Чувства, любовь, дружба, интуиция, мечты. Вопросы «что я чувствую?».</p>
+<p><b>Мечи — воздух.</b> Мысли, слова, решения, конфликты, правда. Самая «острая» масть: много трудных карт, но и ясности.</p>
+<p><b>Пентакли — земля.</b> Деньги, тело, дом, работа руками, всё материальное и надёжное.</p>
+<p>Если в раскладе преобладает одна масть, она подсказывает, о чём на самом деле вопрос — даже если вы спрашивали о другом.</p>`},
+{t:"Путь Шута",s:"Старшие арканы как одна история",ex:["m00","m07","m14","m21"],h:`
+<p>Старшие арканы часто читают как путешествие Шута — человека, который идёт по жизни и встречает уроки.</p>
+<p><b>Первая семёрка (I–VII) — мир вокруг.</b> Маг и Жрица — действие и интуиция; Императрица и Император — мать и отец, забота и порядок; Иерофант — учитель и традиция; Влюблённые — первый собственный выбор; Колесница — выход в мир.</p>
+<p><b>Вторая семёрка (VIII–XIV) — внутренний мир.</b> Сила, Отшельник, Колесо Фортуны, Справедливость, Повешенный, Смерть, Умеренность: человек учится терпению, одиночеству, принятию перемен и меры.</p>
+<p><b>Третья семёрка (XV–XXI) — встреча с большим.</b> Дьявол и Башня — тень и крушение иллюзий; Звезда, Луна и Солнце — надежда, страхи и радость; Суд и Мир — пробуждение и завершение круга.</p>
+<p>Зная место карты в этой истории, легко понять её смысл, даже не заглядывая в толкование.</p>`},
+{t:"Числа Младших арканов",s:"От туза до десятки",ex:["cups02","pentacles04","swords05","wands10"],h:`
+<p>Число карты подсказывает её смысл в любой масти:</p>
+<p><b>Туз</b> — начало, зерно, чистая сила масти.<br><b>2</b> — выбор, пара, равновесие.<br><b>3</b> — рост, первые плоды, общение.<br><b>4</b> — устойчивость, но и застой.<br><b>5</b> — испытание, конфликт, потеря.<br><b>6</b> — гармония после трудностей, помощь.<br><b>7</b> — проверка, сомнения, стратегия.<br><b>8</b> — движение, усилие, мастерство.<br><b>9</b> — почти итог, сильнее всего проявляется масть.<br><b>10</b> — завершение цикла, предел.</p>
+<p>Попробуйте: пятёрки во всех мастях — про трудность (спор, утрата, нужда, поражение), а десятки — про предел (груз, полнота семьи, конец, наследие).</p>`},
+{t:"Придворные карты",s:"Паж, рыцарь, королева, король",ex:["wands11","cups12","swords13","pentacles14"],h:`
+<p>Придворные карты обычно означают людей — или стороны вашего характера.</p>
+<p><b>Паж</b> — ученик, новичок, весть, любопытство.<br><b>Рыцарь</b> — движение, порыв, крайность масти.<br><b>Королева</b> — зрелость, обращённая внутрь: забота, понимание.<br><b>Король</b> — зрелость, обращённая наружу: власть, ответственность.</p>
+<p>Соедините ранг и масть: Королева Кубков — чуткая, заботливая; Король Мечей — строгий, логичный; Рыцарь Жезлов — горячий, смелый; Паж Пентаклей — прилежный ученик.</p>
+<p>Если в раскладе несколько придворных карт, в деле участвует много людей.</p>`},
+{t:"Перевёрнутые карты",s:"Что меняется, когда карта вверх ногами",ex:["m17","m16"],h:`
+<p>Перевёрнутая карта — не «плохая» версия, а та же энергия, которая течёт иначе. Чаще всего это:</p>
+<p><b>Задержка</b> — то, что обещает карта, пока не наступило.<br><b>Внутреннее</b> — процесс идёт внутри, а не снаружи.<br><b>Блок</b> — сила карты есть, но что-то мешает ей проявиться.<br><b>Избыток или недостаток</b> — качество карты зашкаливает или его не хватает.<br><b>Облегчение</b> — у трудных карт: Башня или Девятка Мечей перевёрнутыми часто значат, что худшее позади.</p>
+<p>Если перевёрнутые карты пока сбивают с толку, их можно выключить в настройках.</p>`},
+{t:"Как читать расклад",s:"Пять шагов от вопроса к ответу",ex:["m02","m09"],h:`
+<p><b>1. Вопрос.</b> Лучше открытый: «что мне важно понять о…», «как мне лучше…». На «да или нет» есть отдельный расклад.</p>
+<p><b>2. Общая картина.</b> Прежде чем читать по карте, посмотрите на всё сразу: много ли Старших арканов, какая масть преобладает, много ли перевёрнутых. Приложение подсказывает это в блоке «Что читать главным».</p>
+<p><b>3. Ключевая карта.</b> Начните с неё — она задаёт тон.</p>
+<p><b>4. Позиции и связи.</b> Читайте карту в свете позиции: Смерть в «прошлом» — закрытая глава, в «будущем» — предстоящая перемена. Ищите связи между картами.</p>
+<p><b>5. Запись.</b> Запишите первое впечатление в заметку. Через неделю перечитайте — так быстрее всего учишься понимать карты.</p>`},
+{t:"История колоды 1909 года",s:"Памела Колман Смит и Артур Уэйт",ex:["m01","m19"],h:`
+<p>Колода в этом приложении нарисована в 1909 году в Лондоне художницей <b>Памелой Колман Смит</b> (1878–1951) по замыслу писателя-мистика <b>Артура Эдварда Уэйта</b> (1857–1942). Оба состояли в оккультном обществе «Золотая заря». Колоду выпустило издательство William Rider &amp; Son.</p>
+<p>Главное новшество: в большинстве старых колод Младшие арканы изображались просто числом символов — например, пятью чашами. Смит нарисовала на каждой из 56 карт сценку с людьми. Поэтому карту можно «прочитать» по рисунку, даже не зная толкования. По одной из версий, часть сюжетов она взяла из итальянской колоды Сола-Буска XV века.</p>
+<p>Смит получила за работу скромный разовый гонорар и умерла в бедности. Её имя долго оставалось в тени, хотя колода стала самой известной в мире.</p>
+<p>Здесь использованы сканы одного из ранних тиражей 1909–1910 годов (с рубашкой «Розы и лилии») — сегодня это общественное достояние. Золотая обработка сделана для этого приложения.</p>`}
+];
+
 </script>
 <script src="deck.js"></script>
 <script>
@@ -853,7 +952,7 @@ const cardHTML=(c,open)=>`<div class="card ${open?"open":""}"><div class="inner"
 
 /* ---------- навигация ---------- */
 function show(v){$$(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===(v==="spread"?"home":v)));window.scrollTo(0,0);
-  if(v==="journal")renderJournal(); if(v==="lib")renderLib(); if(v==="set")renderSettings(); if(v==="home")renderDay();}
+  if(v==="journal")renderJournal(); if(v==="learn")renderLearn(); if(v==="lib")renderLib(); if(v==="set")renderSettings(); if(v==="home")renderDay();}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1800)}
 function applyLook(){document.documentElement.style.setProperty("--back",backURL(S.back));document.documentElement.classList.toggle("big",S.big);document.body.classList.toggle("noshine",!S.shine)}
@@ -877,7 +976,7 @@ function renderDay(){
     if(has){openCard(c);return}
     const nc=shuffled()[0];store.set("day",{d:today(),id:nc.id,rev:nc.rev});
     const card=$("#dc .card");card.querySelector(".face.front").outerHTML=frontHTML(nc);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add("open")));
+    buzz();requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add("open")));
     setTimeout(()=>{renderDay();saveReading({sp:"day",q:"",a:S.aspect,cards:[nc],t:Date.now()})},800);
   };
 }
@@ -908,7 +1007,7 @@ function autoStage(){
   const open=sp.pos.map(()=>false);
   $("#stage").innerHTML=boardHTML(sp,cur.cards,open)+`<div class="hint" id="hint">Касайтесь карт, чтобы открыть</div><div class="btns" style="justify-content:center"><button class="btn main" id="openAll">Открыть все</button></div>`;
   $$("#stage .slot").forEach((el,i)=>{el.classList.add("hide");setTimeout(()=>el.classList.remove("hide"),120*i)});
-  const flip=i=>{if(open[i])return;open[i]=true;$(`#stage .slot[data-i="${i}"] .card`).classList.add("open");if(open.every(Boolean))finish()};
+  const flip=i=>{if(open[i])return;open[i]=true;buzz();$(`#stage .slot[data-i="${i}"] .card`).classList.add("open");if(open.every(Boolean))finish()};
   $("#stage .board").onclick=e=>{const s=e.target.closest(".slot");if(!s)return;const i=+s.dataset.i;open[i]?openCard(cur.cards[i]):flip(i)};
   $("#openAll").onclick=()=>sp.pos.forEach((_,i)=>setTimeout(()=>flip(i),i*180));
 }
@@ -922,7 +1021,7 @@ function pickStage(){
     const fan=$(".fan");if(fan)fan.onclick=e=>{const b=e.target.closest(".fc");if(!b||b.classList.contains("used"))return;
       cur.fanScroll=fw.scrollLeft;const c=cur.deck[+b.dataset.k];c.used=true;cur.cards.push({id:c.id,rev:c.rev});
       draw();const i=cur.cards.length-1;const el=$(`#stage .slot[data-i="${i}"] .card`);el.classList.remove("open");
-      requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));
+      buzz();requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));
       if(cur.cards.length===sp.pos.length)setTimeout(finish,700)};
   };
   draw();
@@ -978,7 +1077,7 @@ function readingHTML(r,live){
       <h3>${k.name}${c.rev?"<small>перевёрнутая</small>":""}</h3><div class="kw">${esc(c.rev?k.kR:k.kU)}</div>
       <p>${esc(c.rev?k.rev:k.up)}</p>${r.a!=="general"?`<p><b class="muted">${ASP[r.a]}:</b> ${esc(r.a==="love"?k.love:k.work)}</p>`:""}<p class="adv">Совет: ${esc(k.adv)}</p></div></div>`}).join("");
   h+=`</div><div class="panel"><label class="q">Заметка к раскладу<textarea class="note" rows="3" placeholder="Что откликнулось? Что произошло потом?">${esc(r.note||"")}</textarea></label>
-   <div class="btns"><button class="btn copy">Копировать</button>${live?`<button class="btn main again">Новый расклад</button>`:`<button class="btn del">Удалить</button>`}</div></div>`;
+   <div class="btns"><button class="btn share">Картинкой</button><button class="btn copy">Копировать</button>${live?`<button class="btn main again">Новый расклад</button>`:`<button class="btn del">Удалить</button>`}</div></div>`;
   return h;
 }
 function bindReading(r,root){
@@ -986,6 +1085,7 @@ function bindReading(r,root){
   root.querySelectorAll(".th").forEach(e=>e.onclick=()=>openCard(r.cards[+e.dataset.i]));
   const note=q(".note");let tm;note.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{r.note=note.value;updateReading(r)},400)};
   q(".copy").onclick=()=>copyText(readingText(r));
+  q(".share").onclick=()=>shareImage(r);
   const ag=q(".again");if(ag)ag.onclick=()=>{$("#q").value="";show("home")};
 }
 function readingText(r){
@@ -1001,7 +1101,7 @@ const J=()=>store.get("journal",[]);
 function saveReading(r){const j=J();j.unshift(r);store.set("journal",j.slice(0,2000))}
 function updateReading(r){const j=J(),i=j.findIndex(x=>x.t===r.t&&x.sp===r.sp);if(i>=0){j[i]=r;store.set("journal",j)}}
 function renderJournal(){
-  const j=J();
+  const j=J();renderStats(j);
   $("#jlist").innerHTML=j.length?j.map((r,i)=>`<button class="jr" data-i="${i}"><div class="d">${new Date(r.t).toLocaleString("ru-RU",{dateStyle:"medium",timeStyle:"short"})} · ${SP[r.sp].title}</div>${r.q?`<b>«${esc(r.q)}»</b>`:""}<div class="c">${r.cards.map(c=>BY[c.id].name+(c.rev?" ↓":"")).join(" · ")}</div>${r.note?`<div class="small muted">✎ ${esc(r.note.slice(0,80))}</div>`:""}</button>`).join("")
    :`<div class="panel muted" style="text-align:center">Пока пусто. Каждый расклад сохраняется сюда сам.</div>`;
   $("#jlist").onclick=e=>{const b=e.target.closest(".jr");if(!b)return;const r=J()[+b.dataset.i];
@@ -1047,7 +1147,7 @@ function bindFoil(el){
     el.onclick=()=>DeviceOrientationEvent.requestPermission().then(p=>{if(p==="granted")on()}).catch(()=>{});
   }else on();
 }
-function openModal(){$("#modal").classList.add("show");$("#modal").scrollTop=0;document.body.style.overflow="hidden";history.pushState({m:1},"")}
+function openModal(){if($("#modal").classList.contains("show")){$("#modal").scrollTop=0;return}$("#modal").classList.add("show");$("#modal").scrollTop=0;document.body.style.overflow="hidden";history.pushState({m:1},"")}
 function closeModal(fromPop){if(!$("#modal").classList.contains("show"))return;$("#modal").classList.remove("show");document.body.style.overflow="";window.ondeviceorientation=null;if(!fromPop&&history.state&&history.state.m)history.back()}
 $("#mx").onclick=()=>closeModal();
 window.addEventListener("popstate",()=>closeModal(true));
@@ -1057,16 +1157,161 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 function renderSettings(){
   $("#backs").innerHTML=BACK_NAMES.map((n,i)=>`<button class="bk ${S.back===i?"on":""}" data-b="${i}"><i style='background-image:${backURL(i)}'></i>${n}</button>`).join("");
   $("#backs").onclick=e=>{const b=e.target.closest(".bk");if(!b)return;S.back=+b.dataset.b;saveS();applyLook();renderSettings()};
+  renderReminder();
   [["#sRev","rev"],["#sShine","shine"],["#sBig","big"]].forEach(([s,k])=>{const b=$(s);b.classList.toggle("on",S[k]);b.setAttribute("aria-pressed",S[k]);b.onclick=()=>{S[k]=!S[k];saveS();applyLook();renderSettings()}});
 }
 $("#backHome").onclick=()=>show("home");
 
+
+/* ---------- нативные возможности (в приложении из магазина) ---------- */
+const CAP=window.Capacitor, NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+const PL=n=>NATIVE&&CAP.Plugins?CAP.Plugins[n]:null;
+function buzz(){try{const h=PL("Haptics");if(h)h.impact({style:"LIGHT"});else if(S.shine&&navigator.vibrate)navigator.vibrate(12)}catch(e){}}
+
+/* ---------- обучение ---------- */
+const LV=()=>store.get("learn",{}); // {id:{l:уровень 0..5,t:время}}
+const LD=()=>store.get("lessons",[]);
+function grade(id,ok){const m=LV(),o=m[id]||{l:0,t:0};o.l=ok?Math.min(5,o.l+1):Math.max(0,o.l-1);o.t=Date.now();m[id]=o;store.set("learn",m)}
+function renderLearn(){
+  const m=LV(),learned=CARDS.filter(c=>(m[c.id]||{}).l>=3).length,seen=CARDS.filter(c=>m[c.id]).length,done=LD();
+  $("#learnProg").innerHTML=`<h2>Ваш прогресс</h2><div class="row" style="justify-content:space-between"><span>Выучено карт</span><b class="goldtext" style="font-family:var(--serif);font-size:1.3rem">${learned} из 78</b></div>
+   <div class="prog"><i style="width:${learned/78*100}%"></i></div><div class="small muted">Карта считается выученной после трёх верных ответов. Встречалось: ${seen}. Уроков пройдено: ${done.length} из ${LESSONS.length}.</div>`;
+  $("#lessons").innerHTML=LESSONS.map((l,i)=>`<button class="ls ${done.includes(i)?"done":""}" data-l="${i}"><span class="n">${done.includes(i)?"✓":i+1}</span><span><b>${l.t}</b><span>${l.s}</span></span></button>`).join("");
+  $("#lessons").onclick=e=>{const b=e.target.closest(".ls");if(b)openLesson(+b.dataset.l)};
+  $$(".modes .btn").forEach(b=>b.onclick=()=>b.dataset.q==="flash"?flash():quiz(b.dataset.q));
+}
+function openLesson(i){
+  const l=LESSONS[i];
+  $("#mbody").innerHTML=`<div class="mtext lesson"><div class="en" style="margin-top:40px">Урок ${i+1} из ${LESSONS.length}</div><h2 class="goldtext">${l.t}</h2>
+   <div class="exs">${l.ex.map(id=>`<div class="th" data-id="${id}">${frontHTML({id,rev:false})}</div>`).join("")}</div>${l.h}
+   <div class="btns" style="justify-content:center;margin-top:18px">${i+1<LESSONS.length?`<button class="btn main" id="nextL">Дальше: ${LESSONS[i+1].t}</button>`:`<button class="btn main" id="nextL">Готово</button>`}</div></div>`;
+  openModal(true);
+  const d=LD();if(!d.includes(i)){d.push(i);store.set("lessons",d)}
+  $$("#mbody .exs .th").forEach(e=>e.onclick=()=>openCard({id:e.dataset.id,rev:false}));
+  $("#nextL").onclick=()=>{i+1<LESSONS.length?openLesson(i+1):(closeModal(),renderLearn())};
+}
+function pickCards(n){ // чаще — слабые и давно не виденные
+  const m=LV(),now=Date.now();
+  const sc=CARDS.map(c=>{const o=m[c.id]||{l:0,t:0};return{id:c.id,w:(6-o.l)*(6-o.l)+Math.min(10,(now-o.t)/864e5)+rnd(1000)/250}});
+  return sc.sort((a,b)=>b.w-a.w).slice(0,n).map(x=>x.id);
+}
+function options(id){ // 3 неверных: по возможности из той же группы
+  const s=suitOf(id),same=CARDS.filter(c=>c.id!==id&&suitOf(c.id)===s),other=CARDS.filter(c=>c.id!==id&&suitOf(c.id)!==s);
+  const pool=[...same].sort(()=>rnd(3)-1).slice(0,2).concat([...other].sort(()=>rnd(3)-1).slice(0,1));
+  const o=[id,...pool.map(c=>c.id)];for(let i=o.length-1;i>0;i--){const j=rnd(i+1);[o[i],o[j]]=[o[j],o[i]]}return o;
+}
+function quiz(mode){
+  const qs=pickCards(10);let k=0,score=0;
+  const step=()=>{
+    if(k>=qs.length){
+      $("#mbody").innerHTML=`<div class="mtext" style="text-align:center;margin-top:60px"><h2 class="goldtext">${score} из ${qs.length}</h2>
+       <p>${score===qs.length?"Блестяще! Все ответы верные.":score>=7?"Хороший результат.":"Карты запоминаются с повторением — попробуйте ещё раз."}</p>
+       <div class="btns" style="justify-content:center"><button class="btn main" id="qa">Ещё раунд</button><button class="btn" id="qc">Закрыть</button></div></div>`;
+      $("#qa").onclick=()=>quiz(mode);$("#qc").onclick=()=>{closeModal();renderLearn()};return}
+    const id=qs[k],c=BY[id],opts=options(id);
+    $("#mbody").innerHTML=`<div class="qhead"><span>Вопрос ${k+1} из ${qs.length}</span><span>Верно: ${score}</span></div>
+     ${mode==="name"?`<div class="qcard">${frontHTML({id,rev:false})}</div><p class="hint">Как называется эта карта?</p>`
+       :`<div class="qkw">«${esc(c.kU)}»</div><p class="hint">Какой карте принадлежат эти ключевые слова?</p>`}
+     <div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${BY[o].name}</button>`).join("")}</div>
+     <div id="qfb" class="mtext small" style="max-width:440px;margin:12px auto"></div>`;
+    $(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||$(".opts").dataset.done)return;$(".opts").dataset.done=1;
+      const ok=b.dataset.o===id;if(ok){score++;buzz()}grade(id,ok);
+      $$(".opt").forEach(x=>{if(x.dataset.o===id)x.classList.add("ok");else if(x===b)x.classList.add("bad")});
+      $("#qfb").innerHTML=`${mode==="mean"?`<div style="display:flex;gap:10px;align-items:center"><div style="flex:0 0 52px;height:90px;position:relative">${frontHTML({id,rev:false})}</div><div>`:"<div><div>"}<b class="goldtext">${c.name}</b> — ${esc(c.kU)}.</div></div>
+        <div class="btns" style="justify-content:center"><button class="btn main" id="qn">${k+1<qs.length?"Дальше":"Итог"}</button></div>`;
+      $("#qn").onclick=()=>{k++;step()}};
+  };
+  openModal(true);step();
+}
+function flash(){
+  let n=0;
+  const step=()=>{
+    const id=pickCards(1)[0],c=BY[id],o=LV()[id]||{l:0};
+    $("#mbody").innerHTML=`<div class="qhead"><span>Карточек сегодня: ${n}</span><span>Уровень: ${"★".repeat(o.l)}${"☆".repeat(5-o.l)}</span></div>
+     <div class="fl" id="fl">${cardHTML({id,rev:false},false)}</div>
+     <div id="fa" class="mtext" style="text-align:center"><p class="hint">Вспомните название и смысл, затем коснитесь карты</p></div>`;
+    $("#fl").onclick=()=>{const cd=$("#fl .card");if(cd.classList.contains("open"))return;cd.classList.add("open");buzz();
+      $("#fa").innerHTML=`<h2 class="goldtext">${c.name}</h2><div class="kw" style="margin-top:4px">${esc(c.kU)}</div><p class="small muted">Перевёрнутая: ${esc(c.kR)}</p>
+       <div class="btns" style="justify-content:center"><button class="btn" id="fn">Не вспомнил</button><button class="btn main" id="fy">Помню</button></div>`;
+      $("#fn").onclick=()=>{grade(id,false);n++;step()};$("#fy").onclick=()=>{grade(id,true);n++;step()}};
+  };
+  openModal(true);step();
+}
+
+/* ---------- статистика журнала ---------- */
+function renderStats(j){
+  if(!j.length){$("#jstats").innerHTML="";return}
+  const all=j.flatMap(r=>r.cards),cnt={};all.forEach(c=>cnt[c.id]=(cnt[c.id]||0)+1);
+  const days=[...new Set(j.map(r=>{const d=new Date(r.t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}))];
+  let streak=0;const dk=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),set=new Set(days),d=new Date();
+  if(!set.has(dk(d)))d.setDate(d.getDate()-1);while(set.has(dk(d))){streak++;d.setDate(d.getDate()-1)}
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).filter(x=>x[1]>1);
+  const groups=[["major","Старшие"],["wands","Жезлы"],["cups","Кубки"],["swords","Мечи"],["pentacles","Пентакли"]];
+  const share=g=>all.filter(c=>suitOf(c.id)===g).length/all.length;
+  const expct={major:22/78,wands:14/78,cups:14/78,swords:14/78,pentacles:14/78};
+  const hot=all.length>=15?groups.filter(([g])=>share(g)>expct[g]*1.4).map(x=>x[1]):[];
+  $("#jstats").innerHTML=`<div class="panel"><h2>Ваша статистика</h2>
+   <div class="stats"><div><b>${j.length}</b><span>раскладов</span></div><div><b>${streak}</b><span>дней подряд</span></div><div><b>${Math.round(all.filter(c=>c.rev).length/all.length*100)}%</b><span>перевёрнутых</span></div></div>
+   ${groups.map(([g,n])=>{const v=share(g);return `<div class="bar"><span>${n}</span><i><u style="width:${Math.min(100,v/.5*100)}%"></u></i><em>${Math.round(v*100)}%</em></div>`}).join("")}
+   ${hot.length?`<p class="small" style="margin:8px 0 0">Чаще обычного выпадают: <b class="goldtext">${hot.join(", ")}</b>. ${hot.includes("Старшие")?"Вы проходите важный этап.":"Похоже, эта тема сейчас главная в вашей жизни."}</p>`:""}
+   ${top.length?`<h3 style="font-size:1rem;color:var(--gold);margin:12px 0 4px">Повторяющиеся карты</h3><div class="tops">${top.map(([id,n])=>`<button class="t" data-id="${id}">${frontHTML({id,rev:false})}${BY[id].name} ×${n}</button>`).join("")}</div>`:""}</div>`;
+  $$("#jstats .t").forEach(b=>b.onclick=()=>openCard({id:b.dataset.id,rev:false}));
+}
+
+/* ---------- расклад картинкой ---------- */
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function shareImage(r){
+  try{
+    const sp=SP[r.sp],n=r.cards.length,per=n<=3?n:n<=5?3:5,rows=Math.ceil(n/per);
+    const W=1080,cw=per>=5?180:per===3?280:n===1?420:300,ch=Math.round(cw/.58),gap=per>=5?22:36;
+    const qLines=[];if(r.q){const words=("«"+r.q+"»").split(" ");let line="";const ctx0=document.createElement("canvas").getContext("2d");ctx0.font="italic 38px Georgia,serif";
+      words.forEach(w=>{const t=line?line+" "+w:w;if(ctx0.measureText(t).width>W-160&&line){qLines.push(line);line=w}else line=t});if(line)qLines.push(line)}
+    const top=200+qLines.length*50,H=top+rows*(ch+90)+150;
+    const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+    const bg=x.createRadialGradient(W/2,0,50,W/2,H*.3,H);bg.addColorStop(0,"#2a1e0e");bg.addColorStop(1,"#0b0805");x.fillStyle=bg;x.fillRect(0,0,W,H);
+    const gold=x.createLinearGradient(0,0,W,0);gold.addColorStop(0,"#b8862f");gold.addColorStop(.5,"#f7e6a8");gold.addColorStop(1,"#b8862f");
+    x.textAlign="center";x.fillStyle=gold;let fs=64;x.font=fs+"px Georgia,serif";while(x.measureText(sp.title).width>W-100&&fs>36){fs-=2;x.font=fs+"px Georgia,serif"}x.fillText(sp.title,W/2,110);
+    x.fillStyle="#a99b80";x.font="30px -apple-system,Roboto,sans-serif";x.fillText(new Date(r.t).toLocaleDateString("ru-RU",{dateStyle:"long"}),W/2,158);
+    x.fillStyle="#f3dfa2";x.font="italic 38px Georgia,serif";qLines.forEach((l,i)=>x.fillText(l,W/2,215+i*50));
+    if(sp.yesno){x.fillStyle=gold;x.font="56px Georgia,serif";x.fillText(yesNo(r.cards)[0],W/2,top+10);}
+    const y0=top+(sp.yesno?50:20);
+    for(let i=0;i<n;i++){
+      const row=Math.floor(i/per),inRow=Math.min(per,n-row*per),col=i-row*per;
+      const rowW=inRow*cw+(inRow-1)*gap,cx=(W-rowW)/2+col*(cw+gap),cy=y0+row*(ch+90);
+      const im=await loadImg(img(r.cards[i].id));
+      x.save();x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=20;x.fillStyle=gold;x.fillRect(cx-6,cy-6,cw+12,ch+12);x.restore();
+      x.save();if(r.cards[i].rev){x.translate(cx+cw/2,cy+ch/2);x.rotate(Math.PI);x.drawImage(im,-cw/2,-ch/2,cw,ch)}else x.drawImage(im,cx,cy,cw,ch);x.restore();
+      const k=BY[r.cards[i].id];x.fillStyle="#f3dfa2";x.font=`${per>=5?22:28}px Georgia,serif`;x.fillText(k.name+(r.cards[i].rev?" ↓":""),cx+cw/2,cy+ch+38);
+      if(n>1){x.fillStyle="#a99b80";x.font=`${per>=5?18:22}px -apple-system,Roboto,sans-serif`;x.fillText(`${i+1}. ${sp.pos[i].n}`,cx+cw/2,cy+ch+68)}
+    }
+    x.fillStyle=gold;x.font="34px Georgia,serif";x.fillText("Золотое Таро",W/2,H-60);
+    const blob=await new Promise(ok=>cv.toBlob(ok,"image/jpeg",.9)),name=`taro-${today()}.jpg`;
+    const Sh=PL("Share"),Fs=PL("Filesystem");
+    if(Sh&&Fs){const b64=cv.toDataURL("image/jpeg",.9).split(",")[1];const f=await Fs.writeFile({path:name,data:b64,directory:"CACHE"});await Sh.share({title:sp.title,files:[f.uri]});return}
+    const file=new File([blob],name,{type:"image/jpeg"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:sp.title});return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast("Картинка сохранена");
+  }catch(e){if(e&&e.name!=="AbortError")toast("Не удалось сделать картинку")}
+}
+
+/* ---------- напоминание (только в приложении из магазина) ---------- */
+function renderReminder(){
+  const LN=PL("LocalNotifications"),row=$("#remRow");if(!LN){row.hidden=true;return}
+  row.hidden=false;const t=$("#remTime"),sw=$("#sRem");t.value=S.remTime||"09:00";sw.classList.toggle("on",!!S.rem);
+  const apply=async()=>{try{await LN.cancel({notifications:[{id:1}]});if(!S.rem)return;
+    const p=await LN.requestPermissions();if(p.display!=="granted"){S.rem=false;saveS();sw.classList.remove("on");toast("Разрешите уведомления в настройках телефона");return}
+    const[h,m]=(S.remTime||"09:00").split(":").map(Number);
+    await LN.schedule({notifications:[{id:1,title:"Карта дня",body:"Ваша карта на сегодня ждёт — откройте её.",schedule:{on:{hour:h,minute:m},allowWhileIdle:true}}]})}catch(e){}};
+  sw.onclick=()=>{S.rem=!S.rem;saveS();sw.classList.toggle("on",S.rem);apply()};
+  t.onchange=()=>{S.remTime=t.value;saveS();apply()};
+}
+
 /* ---------- старт ---------- */
 applyLook();renderHome();
 if(!window.DECK)document.querySelector("#dayPanel").insertAdjacentHTML("afterbegin",`<p class="small" style="color:var(--red)">Не загрузились картинки колоды. Откройте приложение с интернетом хотя бы один раз.</p>`);
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!NATIVE)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
-<div id="swUpd" style="display:none;position:fixed;left:12px;right:12px;bottom:16px;z-index:2147483000;background:#1f2937;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);font:15px/1.3 system-ui,-apple-system,Roboto,sans-serif;align-items:center;gap:10px"><span style="flex:1">Доступна новая версия</span><button type="button" style="background:#fff;color:#111;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:15px">Обновить</button></div>
+<div id="swUpd" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2147483000;background:#1f2937;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);font:15px/1.3 system-ui,-apple-system,Roboto,sans-serif;align-items:center;gap:10px"><span style="flex:1">Доступна новая версия</span><button type="button" style="background:#fff;color:#111;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:15px">Обновить</button></div>
 <script>
 /* Update banner (added): the service worker checks GitHub for changed files */
 (function(){

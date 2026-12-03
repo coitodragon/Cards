@@ -1,0 +1,18 @@
+{
+  "appId": "kg.zolotoetaro.app",
+  "appName": "Золотое Таро",
+  "webDir": "www",
+  "backgroundColor": "#0e0b07",
+  "android": {
+    "backgroundColor": "#0e0b07"
+  },
+  "ios": {
+    "backgroundColor": "#0e0b07",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#d4af37"
+    }
+  }
+}
